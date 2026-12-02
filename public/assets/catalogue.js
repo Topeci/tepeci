@@ -21,7 +21,7 @@ window.TEPECI = {
   },
 
   produits: [
-    {id:"vocca-spaceman", cat:"tablettes", marque:"VOCCA", nom:"Tablette enfant 7\" Spaceman avec stylet", prix:null, ancien:null, photo:"vocca", fit:"cover", nouveau:true, tags:["Enfant","7 pouces"]},
+    {id:"vocca-spaceman", cat:"tablettes", marque:"VOCCA", nom:"Tablette enfant 7\" Spaceman avec stylet", prix:null, ancien:null, photo:"vocca", photos:["vocca","vocca2"], fit:"cover", nouveau:true, tags:["Enfant","7 pouces"]},
     {id:"sail-w25", cat:"tablettes", marque:"SAIL Air", nom:"Tablette enfant 7\" W25 – coque canard", prix:null, ancien:null, photo:"sail", fit:"cover", nouveau:true, tags:["Enfant","7 pouces"]},
     {id:"atouch-we10", cat:"tablettes", marque:"ATOUCH", nom:"Tablette enfant WE10 8,68\" avec support", prix:null, ancien:null, photo:"atouch", fit:"contain", nouveau:false, tags:["Enfant","8 pouces et +"]},
     {id:"desto", cat:"tablettes", marque:"Desto", nom:"Tablette PC portable Desto", prix:null, ancien:null, photo:"desto", fit:"contain", nouveau:false, tags:["Enfant","8 pouces et +"]},
