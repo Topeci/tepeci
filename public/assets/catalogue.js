@@ -29,6 +29,7 @@ window.TEPECI = {
     {id:"vocca-rose", cat:"tablettes", marque:"VOCCA", nom:"Tablette 7\" Spaceman – coloris rose", prix:null, ancien:null, photo:"vocca2", fit:"cover", nouveau:false, tags:["Enfant","7 pouces"]},
 
     // ——— Arrivage déc. 2026 (infos lues sur les cartons, à vérifier)
+    {id:"discover-ivery-80", cat:"tablettes", marque:"Discover", nom:"Tablette Discover Ivery 80 African Edition 7\" avec clavier", spec:"8 Go RAM · 512 Go · écran IPS 7\" · caméras 8 + 5 MP · batterie 5 000 mAh · SIM + Wi-Fi · Android · clavier sans fil et étui", prix:30000, ancien:null, photo:"discover-ivery80", fit:"cover", nouveau:true, tags:["Ado & adulte","7 pouces"]},
     {id:"idino-pad-a17", cat:"tablettes", marque:"iDino", nom:"Tablette iDino Pad-A17 7\"", spec:"8 Go RAM · 256 Go · 5G · Android 16 · double SIM · étui offert", prix:null, ancien:null, photo:"idino-a17", fit:"contain", nouveau:true, tags:["Ado & adulte","7 pouces","5G"]},
     {id:"idino-notepad-s26", cat:"tablettes", marque:"iDino", nom:"Tablette iDino Note Pad S26 8\" avec clavier", spec:"8 Go RAM · 512 Go · 5G · Android 16 · clavier, souris et stylet offerts", prix:null, ancien:null, photo:"idino-s26", fit:"contain", nouveau:true, tags:["Ado & adulte","8 pouces et +","5G"]},
     {id:"idino-air-pad", cat:"tablettes", marque:"iDino", nom:"Tablette iDino Air Pad 7\" avec clavier", spec:"8 Go RAM · 256 Go · 5G · Android 16 · clavier Bluetooth et étui offerts", prix:null, ancien:null, photo:"idino-airpad", fit:"contain", nouveau:true, tags:["Ado & adulte","7 pouces","5G"]},
