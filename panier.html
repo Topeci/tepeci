@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon panier – TEPECI</title><meta name="description" content="Panier et commande TEPECI">
+<meta property="og:title" content="Mon panier – TEPECI"><meta property="og:description" content="Panier et commande TEPECI"><meta property="og:image" content="assets/banniere-noel.jpg">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<div class="promo">Livraison partout en Côte d'Ivoire · <b>Paiement à la livraison</b> · Noël : commande avant le 20 décembre</div>
+<header class="head"><div class="wrap">
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+<a href="index.html"><img src="assets/logo-tepeci.png" alt="TEPECI – accueil" width="94" height="56"></a>
+<form class="search" id="recherche" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><label for="q" class="sr" style="position:absolute;left:-9999px">Rechercher</label><input id="q" type="search" placeholder="Rechercher une tablette, une tenue, un jouet…"><button type="submit">Rechercher</button></form>
+<div class="icons"><a href="#" data-wa="Bonjour TEPECI, j'ai une question."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a><a href="panier.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="pastille" hidden>0</span>Panier</a></div>
+</div></header>
+<nav class="nav" aria-label="Catégories"><div class="wrap"><a href="tablettes.html">Tablettes</a><a href="mardi-gras.html">Mardi Gras</a><a href="jouets.html">Jouets</a><a href="accessoires.html">Accessoires</a><a href="index.html#noel" class="noel">Sélection Noël</a></div></nav>
+<main>
+<div class="wrap" id="panier" style="padding-top:24px">
+<div class="titre"><h1>Mon panier</h1></div>
+<div id="vide" class="centre" hidden><p>Ton panier est vide.</p><a class="ajout" style="display:inline-flex;padding:0 28px" href="tablettes.html">Voir les tablettes</a></div>
+<div id="merci" class="centre" hidden><h2 style="font-size:28px">Merci pour ta commande !</h2><p>Envoie le message préparé sur WhatsApp. On t'appelle pour confirmer et fixer le jour de livraison.</p><p>Le message ne s'est pas ouvert ? Écris-nous au <b>07 08 43 27 74</b>.</p></div>
+<form id="commande" novalidate><div id="plein" class="panier-grid">
+<div>
+<div class="boite"><h2>1. Tes articles</h2><div id="lignes"></div></div>
+<div class="boite"><h2>2. Livraison</h2><label class="mode"><span><input type="radio" name="mode" value="abidjan" checked><b>Livraison à Abidjan</b><small>À domicile, tarif selon ta commune</small></span></label>
+<div id="bloc-commune" class="champs" style="margin-bottom:12px"><label class="large">Ta commune<select id="commune"><option value="">Choisis ta commune</option></select></label></div>
+<label class="mode"><span><input type="radio" name="mode" value="interieur"><b>Intérieur du pays</b><small>Envoi par car / gare · 2 000 FCFA par article</small></span></label></div>
+<div class="boite"><h2>3. Tes coordonnées</h2><div class="champs">
+<label>Nom et prénom<input id="nom" autocomplete="name" required></label>
+<label>Téléphone<input id="tel" type="tel" autocomplete="tel" placeholder="07 00 00 00 00" required></label>
+<label>Ville ou quartier<input id="ville" placeholder="Ex. Riviera 3"></label>
+<label>Point de repère<input id="repere" placeholder="Ex. près de la pharmacie"></label>
+</div></div>
+</div>
+<div class="boite recap"><h2>Récapitulatif</h2>
+<div><span>Articles</span><b id="st"></b></div>
+<div><span>Livraison</span><b id="liv"></b></div>
+<div class="total"><b>Total à payer à la livraison</b><b id="tot"></b></div>
+<p class="erreur" id="erreur" hidden></p>
+<button class="valider" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Envoyer ma commande sur WhatsApp</button>
+<p class="note">Paiement à la livraison uniquement. On t'appelle pour confirmer.</p>
+</div>
+</div></form>
+</div>
+</main><div class="rassure"><div class="wrap">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span><b>Livraison partout en Côte d'Ivoire</b>Abidjan à domicile, intérieur par car</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg><span><b>Paiement à la livraison</b>Tu paies quand tu reçois ton colis</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><b>On t'appelle pour confirmer</b>Le jour et le lieu de livraison</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span><b>Service client WhatsApp</b>07 08 43 27 74</span></div>
+</div></div>
+<footer class="foot"><div class="wrap">
+<div><img src="assets/logo-tepeci.png" alt="TEPECI"><p>Tablettes, tenues et jouets pour les enfants de Côte d'Ivoire, depuis 2015.</p></div>
+<div><b>La boutique</b><a href="tablettes.html">Tablettes</a><a href="mardi-gras.html">Mardi Gras</a><a href="jouets.html">Jouets</a><a href="accessoires.html">Accessoires</a></div>
+<div><b>Aide</b><a href="index.html#commander">Comment commander</a><a href="livraison.html">Livraison et paiement</a><a href="#" data-wa="Bonjour TEPECI, je voudrais suivre ma commande.">Suivre ma commande</a></div>
+<div><b>TEPECI</b><a href="#" data-wa="Bonjour TEPECI, je voudrais devenir revendeur.">Devenir revendeur</a><a href="https://www.facebook.com/share/19tbgj1yuq/" target="_blank" rel="noopener">Facebook</a><a href="#" data-wa="Bonjour TEPECI !">WhatsApp 07 08 43 27 74</a></div>
+</div></footer>
+<a class="wa-float" href="#" data-wa="Bonjour TEPECI, j'ai une question." aria-label="Écrire à TEPECI sur WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+<script src="assets/catalogue.js"></script><script src="assets/app.js"></script>
+</body></html>
