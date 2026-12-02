@@ -27,7 +27,7 @@
   var COEUR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   function carte(p) {
     var badge = p.ancien && p.prix ? '<span class="remise">-' + Math.round(100 - p.prix * 100 / p.ancien) + '%</span>' : (p.nouveau ? '<span class="nouv">NOUVEAU</span>' : "");
-    var prix = p.prix ? (p.ancien ? '<b class="r">' + F(p.prix) + '</b><s>' + F(p.ancien) + '</s>' : '<b>' + F(p.prix) + '</b>') : '<b class="vide">Prix sur demande</b>';
+    var prix = p.prix ? (p.ancien ? '<b class="r">' + F(p.prix) + '</b><s>' + F(p.ancien) + '</s>' : '<b>' + (p.prixDes ? '<small style="font-size:12px;font-weight:700;color:var(--douce)">dès </small>' : '') + F(p.prix) + '</b>') : '<b class="vide">Prix sur demande</b>';
     return '<article class="card"><div class="img"' + (p.photos ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="assets/p/' + p.photo + '.jpg" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
       '<div class="body"><div class="marque">' + esc(p.marque) + '</div><h3 class="nom">' + esc(p.nom) + '</h3>' + (p.spec ? '<p class="spec">' + esc(p.spec) + '</p>' : '') + '<div class="stock">● En stock</div>' +
       '<div class="prix">' + prix + '</div><button type="button" class="ajout" data-ajout="' + p.id + '">Ajouter au panier</button></div></article>';
