@@ -45,6 +45,7 @@ window.TEPECI = {
     {id:"boat-b716", cat:"tablettes", marque:"boAt", nom:"Tablette enfant boAt B716 Kuromi", spec:"8 Go RAM · 512 Go · double caméra · cadeaux offerts", prix:null, ancien:null, photo:"boat-b716", fit:"cover", nouveau:true, tags:["Enfant"]},
     {id:"boat-b714", cat:"tablettes", marque:"boAt", nom:"Tablette enfant boAt B714 Princesse", spec:"8 Go RAM · 512 Go · double caméra · cadeaux offerts", prix:null, ancien:null, photo:"boat-b714", fit:"cover", nouveau:false, tags:["Enfant"]},
     {id:"coffret-valise", cat:"tablettes", marque:"TEPECI", nom:"Coffret tablette enfant avec valise et casque", spec:"Tablette, valise, casque audio et accessoires", prix:null, ancien:null, photo:"coffret-valise", fit:"cover", nouveau:false, tags:["Enfant"]},
+    {id:"montre-w008-pro", cat:"accessoires", marque:"Smartbarry", nom:"Montre connectée Smartbarry W008 Pro", spec:"Appels · messages · Bluetooth · santé et sport · écran tactile · appareil photo · musique · alarme · calculatrice", prix:10000, ancien:null, photo:"montre-w008", fit:"contain", nouveau:true, tags:[]},
     {id:"montre-w007", cat:"accessoires", marque:"Smartbarry", nom:"Montre connectée Smartbarry W007", spec:"Coloris noir, argent ou or", prix:null, ancien:null, photo:"montre-w007", fit:"cover", nouveau:true, tags:[]},
 
     {id:"pilote-hotesse", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue pilote et hôtesse de l'air", prix:null, ancien:null, photo:"pilote", fit:"contain", nouveau:true, tags:["Métiers","Garçon","Fille"]},
