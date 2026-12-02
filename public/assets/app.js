@@ -28,7 +28,7 @@
   function carte(p) {
     var badge = p.ancien && p.prix ? '<span class="remise">-' + Math.round(100 - p.prix * 100 / p.ancien) + '%</span>' : (p.nouveau ? '<span class="nouv">NOUVEAU</span>' : "");
     var prix = p.prix ? (p.ancien ? '<b class="r">' + F(p.prix) + '</b><s>' + F(p.ancien) + '</s>' : '<b>' + F(p.prix) + '</b>') : '<b class="vide">Prix sur demande</b>';
-    return '<article class="card"><div class="img"><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="assets/p/' + p.photo + '.jpg" alt="' + esc(p.nom) + '" loading="lazy">' + badge + '</div>' +
+    return '<article class="card"><div class="img"' + (p.photos ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="assets/p/' + p.photo + '.jpg" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
       '<div class="body"><div class="marque">' + esc(p.marque) + '</div><h3 class="nom">' + esc(p.nom) + '</h3>' + (p.spec ? '<p class="spec">' + esc(p.spec) + '</p>' : '') + '<div class="stock">● En stock</div>' +
       '<div class="prix">' + prix + '</div><button type="button" class="ajout" data-ajout="' + p.id + '">Ajouter au panier</button></div></article>';
   }
@@ -61,6 +61,9 @@
   });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-ajout]"); if (b) ajouter(b.getAttribute("data-ajout"));
+    var g = e.target.closest("[data-photos]");
+    if (g) { var l = g.getAttribute("data-photos").split(","), i = (+g.getAttribute("data-i") + 1) % l.length; g.setAttribute("data-i", i);
+      g.querySelector("img").src = "assets/p/" + l[i] + ".jpg"; g.querySelectorAll(".dots i").forEach(function (d, k) { d.className = k === i ? "on" : ""; }); }
   });
 
   // recherche
