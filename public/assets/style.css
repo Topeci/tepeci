@@ -140,7 +140,7 @@ button.ajout:hover{background:var(--framboise)}
 .note{font-size:12px;color:var(--douce);text-align:center;margin:10px 0 0}
 .centre{text-align:center;padding:60px 0}
 @media (max-width:1000px){
-  .grid{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(5,1fr)!important}
+  .grid{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(4,1fr)!important}
   .rassure .wrap,.etapes{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
@@ -154,7 +154,7 @@ button.ajout:hover{background:var(--framboise)}
   .nav .wrap{flex-direction:column;align-items:flex-start;height:auto;gap:0;padding-top:6px;padding-bottom:10px}
   .nav a{padding:10px 0}.nav .on{box-shadow:none}.nav .noel{margin-left:0}
   .ban{border-radius:14px;margin-top:12px}
-  .cats{grid-template-columns:repeat(5,1fr)!important;gap:8px;margin:18px 0}.cat{font-size:11px}
+  .cats{grid-template-columns:repeat(4,1fr)!important;gap:8px;margin:18px 0}.cat{font-size:11px}
   .grid,.grid.g3{grid-template-columns:repeat(2,1fr);gap:10px}
   .img{height:150px}.body{padding:10px}.nom{font-size:13px;min-height:34px}.prix b{font-size:16px}.prix b.vide{font-size:13px}
   .ajout{height:38px;font-size:13px}
@@ -166,4 +166,4 @@ button.ajout:hover{background:var(--framboise)}
   .panier-grid,.champs{grid-template-columns:1fr}
   .promo{font-size:11px}
 }
-.ban img{width:100%;height:auto}
+.ban img{width:100%;height:auto}.cat div{max-width:210px;margin:0 auto 10px}
