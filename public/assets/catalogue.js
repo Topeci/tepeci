@@ -59,6 +59,7 @@ window.TEPECI = {
     {id:"batman-noir", cat:"mardi-gras", marque:"TEPECI", nom:"Costume Batman noir", prix:null, ancien:null, photo:"batman-noir", fit:"contain", nouveau:false, tags:["Super-héros","Garçon"]},
     {id:"batman-gris", cat:"mardi-gras", marque:"TEPECI", nom:"Costume Batman gris", prix:null, ancien:null, photo:"batman-gris", fit:"contain", nouveau:false, tags:["Super-héros","Garçon"]},
 
+    {id:"coffret-gt67", cat:"jouets", marque:"GT-67", nom:"Coffret cadeau 4-en-1 GT-67 Minions", spec:"Montre numérique · écouteurs sans fil · mini console de jeu SUP · étui en silicone Minions", prix:10000, ancien:null, photo:"coffret-gt67", fit:"cover", nouveau:true, tags:["Jeux et consoles"]},
     {id:"sup-retro", cat:"jouets", marque:"SUP", nom:"Console de jeux rétro SUP – branchement télé", prix:null, ancien:null, photo:"sup", fit:"cover", nouveau:true, tags:["Jeux et consoles","6-9 ans","10 ans et +"]}
   ]
 };
