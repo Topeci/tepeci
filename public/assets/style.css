@@ -167,3 +167,17 @@ button.ajout:hover{background:var(--framboise)}
   .promo{font-size:11px}
 }
 .ban img{width:100%;height:auto}.cat div{max-width:210px;margin:0 auto 10px}
+
+/* bandeau d'accueil orange */
+.h2b{margin-top:18px;border-radius:28px;background:#F8AC1B;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:400px}
+.h2b:before{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:#FFC95A}
+.h2b:after{content:"";position:absolute;left:44%;bottom:-60px;width:180px;height:180px;border-radius:40px;background:#E6177A;transform:rotate(12deg)}
+.h2b .g{padding:40px 44px;position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+.h2b .tag{align-self:flex-start;background:#fff;color:#C8136A;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px}
+.h2b h1{font-size:44px;line-height:1.02;color:#1B2140}
+.h2b p{margin:0;font-size:17px;color:#1B2140;max-width:420px}
+.h2b .b{display:flex;gap:10px;flex-wrap:wrap}.h2b .b a{font-weight:800;padding:14px 22px;border-radius:999px}
+.h2b .p{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;gap:16px;padding:28px}
+.h2b .p img{width:46%;aspect-ratio:1;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 10px 0 rgba(27,33,64,.15)}
+.h2b .p img:nth-child(2){transform:translateY(30px) rotate(3deg)}.h2b .p img:nth-child(1){transform:rotate(-3deg)}
+@media(max-width:760px){.h2b{grid-template-columns:1fr}.h2b h1{font-size:30px}.h2b .g{padding:28px 22px 0}.h2b .p{padding:20px 20px 40px}}
