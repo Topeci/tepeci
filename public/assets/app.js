@@ -199,7 +199,7 @@
       $("header button", awa).addEventListener("click", function () { awa.hidden = true; });
       awa.addEventListener("click", function (e) {
         var b = e.target.closest("[data-r]"); if (b) { moi(b.textContent); R[b.getAttribute("data-r")](); return; }
-        var v = e.target.closest("[data-voir]"); if (v) { e.preventDefault(); var p = prod(v.getAttribute("data-voir")); location.href = (p.cat === "tablettes" ? "tablettes" : p.cat) + ".html?q=" + encodeURIComponent(p.id); }
+        var v = e.target.closest("[data-voir]"); if (v) { e.preventDefault(); var p = prod(v.getAttribute("data-voir"));  location.href = "produit.html?id=" + encodeURIComponent(p.id); return; var _ = + encodeURIComponent(p.id); }
       });
       $("form", awa).addEventListener("submit", function (e) {
         e.preventDefault(); var i = $("input", awa), t = i.value.trim(); if (!t) return; moi(t); i.value = ""; var q = t.toLowerCase();
@@ -229,7 +229,7 @@
     var fp = prod(new URLSearchParams(location.search).get("id"));
     if (!fp) { fz.innerHTML = '<p class="vide-liste">Produit introuvable. <a href="index.html" style="color:var(--bleu)">Retour à l\'accueil</a></p>'; }
     else {
-      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo" };
+      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
       document.title = fp.nom + " – TEPECI";
       var ph = fp.photos || [fp.photo];
       var pts = (fp.spec || "").split(" · ").filter(Boolean);
@@ -240,8 +240,8 @@
         '<div class="infos"><div class="marque">' + esc(fp.marque) + '</div><h1>' + esc(fp.nom) + '</h1><div class="stock">● En stock</div><div class="prix">' + px + '</div>' +
         '<button type="button" class="ajout" data-ajout="' + fp.id + '">Ajouter au panier</button>' +
         '<a class="wa-fiche" href="' + wa("Bonjour TEPECI, je suis intéressé(e) par : " + fp.nom + (fp.prix ? " (" + F(fp.prix) + ")" : "")) + '" target="_blank" rel="noopener">Commander ou poser une question sur WhatsApp</a>' +
-        '<ul class="plus"><li>🚚 Livraison partout en Côte d\'Ivoire</li><li>💵 Paiement à la livraison</li><li>📞 Appel de confirmation avant livraison</li></ul></div></div>' +
-        (pts.length ? '<section class="carac"><h2>Caractéristiques</h2><table>' + [["Marque", fp.marque], ["Catégorie", CATN[fp.cat]]].concat(pts.map(function (t) { var m = t.match(/^(Écran|Coloris|Batterie)\s*:?\s*(.*)$/i); return m && m[2] ? [m[1].charAt(0).toUpperCase() + m[1].slice(1), m[2]] : ["", t]; })).map(function (r) { return r[0] ? '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>' : '<tr><td colspan="2">✔ ' + esc(r[1]) + '</td></tr>'; }).join("") + '</table></section>' : '') +
+        (fp.desc ? '<p class="desc">' + esc(fp.desc) + '</p>' : '') + '<ul class="plus"><li>🚚 Livraison partout en Côte d\'Ivoire</li><li>💵 Paiement à la livraison</li><li>📞 Appel de confirmation avant livraison</li></ul></div></div>' +
+        (pts.length ? '<section class="carac"><h2>Caractéristiques</h2><table>' + [["Marque", fp.marque], ["Catégorie", CATN[fp.cat]]].concat(pts.map(function (t) { var m = t.match(/^(Écran|Coloris|Couleurs|Batterie|Âge|Dimensions|Poids|Piles|Matière)\s*:?\s*(.*)$/i); return m && m[2] ? [m[1].charAt(0).toUpperCase() + m[1].slice(1), m[2]] : ["", t]; })).map(function (r) { return r[0] ? '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>' : '<tr><td colspan="2">✔ ' + esc(r[1]) + '</td></tr>'; }).join("") + '</table></section>' : '') +
         '<section class="bloc"><h2>Vous aimerez aussi</h2><div class="grid" style="margin-top:24px">' + T.produits.filter(function (x) { return x.cat === fp.cat && x.id !== fp.id && x.prix; }).slice(0, 4).map(carte).join("") + '</div></section>';
       fz.addEventListener("click", function (e) {
         var b = e.target.closest("[data-vg]"); if (!b) return;

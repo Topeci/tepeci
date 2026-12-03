@@ -289,3 +289,7 @@ button.ajout:hover{background:var(--bleu2)}
 .carac th{width:180px;color:var(--marine);background:var(--fond)}
 .carac tr:nth-child(even) td[colspan]{background:#FCFCFD}
 @media(max-width:760px){.fiche{grid-template-columns:1fr;gap:20px}.galerie .grande{height:320px}.infos h1{font-size:22px}.infos .prix b{font-size:28px}.vignettes button{width:64px;height:64px}.carac th{width:110px}}
+
+.infos .desc{margin:2px 0 0;color:#555;line-height:1.55;max-width:520px}
+.nav .wrap{gap:24px}
+@media(max-width:1180px){.nav .wrap{gap:16px;font-size:14px}}
