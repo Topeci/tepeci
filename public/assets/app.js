@@ -29,7 +29,7 @@
   function carte(p) {
     var badge = p.ancien && p.prix ? '<span class="remise">-' + Math.round(100 - p.prix * 100 / p.ancien) + '%</span>' : (p.nouveau ? '<span class="nouv">NOUVEAU</span>' : "");
     var prix = p.prix ? (p.ancien ? '<b class="r">' + F(p.prix) + '</b><s>' + F(p.ancien) + '</s>' : '<b>' + (p.prixDes ? '<small style="font-size:12px;font-weight:700;color:var(--douce)">dès </small>' : '') + F(p.prix) + '</b>') : '<b class="vide">Prix sur demande</b>';
-    return '<article class="card"><div class="img"' + (p.photos ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="' + im(p.photo) + '" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
+    return '<article class="card"><div class="img"' + (p.photos && p.photos.length > 1 ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="' + im(p.photo) + '" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos && p.photos.length > 1 ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
       '<div class="body"><div class="marque">' + esc(p.marque) + '</div><h3 class="nom"><a href="produit.html?id=' + p.id + '">' + esc(p.nom) + '</a></h3>' + (p.spec ? '<p class="spec">' + esc(p.spec) + '</p>' : '') + '<div class="stock">● En stock</div>' +
       '<div class="prix">' + prix + '</div><a class="fiche-l" href="produit.html?id=' + p.id + '">Voir la fiche</a><button type="button" class="ajout" data-ajout="' + p.id + '">Ajouter au panier</button></div></article>';
   }
@@ -229,7 +229,7 @@
     var fp = prod(new URLSearchParams(location.search).get("id"));
     if (!fp) { fz.innerHTML = '<p class="vide-liste">Produit introuvable. <a href="index.html" style="color:var(--bleu)">Retour à l\'accueil</a></p>'; }
     else {
-      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires" };
+      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo" };
       document.title = fp.nom + " – TEPECI";
       var ph = fp.photos || [fp.photo];
       var pts = (fp.spec || "").split(" · ").filter(Boolean);
