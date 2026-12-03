@@ -267,3 +267,25 @@ button.ajout:hover{background:var(--bleu2)}
 }
 .head .search.mob{display:none}
 @media (max-width:760px){.head .search.mob{display:flex}}
+
+/* fiche produit */
+.nom a:hover{color:var(--bleu)}
+.fiche-l{font-size:13px;color:var(--bleu);font-weight:700;text-decoration:underline;margin-top:4px}
+.fiche{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;margin-top:14px;align-items:start}
+.galerie .grande{border:1px solid var(--ligne);border-radius:16px;height:480px;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff}
+.galerie .grande img{max-width:100%;max-height:100%;object-fit:contain}
+.vignettes{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.vignettes button{width:84px;height:84px;border:2px solid var(--ligne);border-radius:12px;background:#fff;padding:6px;cursor:pointer}
+.vignettes button.on{border-color:var(--bleu)}.vignettes img{width:100%;height:100%;object-fit:contain}
+.infos{display:flex;flex-direction:column;gap:12px}
+.infos h1{font-size:30px;line-height:1.15;color:var(--encre)}
+.infos .prix{justify-content:flex-start}.infos .prix b{font-size:34px}
+.infos .ajout{height:52px;font-size:16px;max-width:380px}
+.wa-fiche{display:flex;align-items:center;justify-content:center;height:50px;max-width:380px;border-radius:10px;border:2px solid var(--vert);color:var(--vert);font-weight:700}
+.plus{list-style:none;padding:16px 18px;margin:6px 0 0;background:var(--orange2);border-radius:14px;display:flex;flex-direction:column;gap:6px;font-weight:700;max-width:380px}
+.carac{margin-top:50px}.carac h2{font-size:27px;margin-bottom:16px}
+.carac table{width:100%;border-collapse:collapse;max-width:860px}
+.carac th,.carac td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--ligne);font-size:15px}
+.carac th{width:180px;color:var(--marine);background:var(--fond)}
+.carac tr:nth-child(even) td[colspan]{background:#FCFCFD}
+@media(max-width:760px){.fiche{grid-template-columns:1fr;gap:20px}.galerie .grande{height:320px}.infos h1{font-size:22px}.infos .prix b{font-size:28px}.vignettes button{width:64px;height:64px}.carac th{width:110px}}

@@ -30,8 +30,8 @@
     var badge = p.ancien && p.prix ? '<span class="remise">-' + Math.round(100 - p.prix * 100 / p.ancien) + '%</span>' : (p.nouveau ? '<span class="nouv">NOUVEAU</span>' : "");
     var prix = p.prix ? (p.ancien ? '<b class="r">' + F(p.prix) + '</b><s>' + F(p.ancien) + '</s>' : '<b>' + (p.prixDes ? '<small style="font-size:12px;font-weight:700;color:var(--douce)">dès </small>' : '') + F(p.prix) + '</b>') : '<b class="vide">Prix sur demande</b>';
     return '<article class="card"><div class="img"' + (p.photos ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="' + im(p.photo) + '" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
-      '<div class="body"><div class="marque">' + esc(p.marque) + '</div><h3 class="nom">' + esc(p.nom) + '</h3>' + (p.spec ? '<p class="spec">' + esc(p.spec) + '</p>' : '') + '<div class="stock">● En stock</div>' +
-      '<div class="prix">' + prix + '</div><button type="button" class="ajout" data-ajout="' + p.id + '">Ajouter au panier</button></div></article>';
+      '<div class="body"><div class="marque">' + esc(p.marque) + '</div><h3 class="nom"><a href="produit.html?id=' + p.id + '">' + esc(p.nom) + '</a></h3>' + (p.spec ? '<p class="spec">' + esc(p.spec) + '</p>' : '') + '<div class="stock">● En stock</div>' +
+      '<div class="prix">' + prix + '</div><a class="fiche-l" href="produit.html?id=' + p.id + '">Voir la fiche</a><button type="button" class="ajout" data-ajout="' + p.id + '">Ajouter au panier</button></div></article>';
   }
 
   // grilles : data-cat="tablettes" (+ data-limite)
@@ -222,5 +222,33 @@
   // ?q=identifiant : affiche le produit en tête
   var qid = new URLSearchParams(location.search).get("q");
   if (qid && prod(qid)) { var gg = $("[data-cat]"); if (gg && !gg.getAttribute("data-limite")) { var c = document.createElement("div"); c.innerHTML = carte(prod(qid)); var el = c.firstChild; el.style.outline = "3px solid var(--orange)"; gg.insertBefore(el, gg.firstChild); } }
+
+  // ----- fiche produit (produit.html?id=...)
+  var fz = $("#fiche");
+  if (fz) {
+    var fp = prod(new URLSearchParams(location.search).get("id"));
+    if (!fp) { fz.innerHTML = '<p class="vide-liste">Produit introuvable. <a href="index.html" style="color:var(--bleu)">Retour à l\'accueil</a></p>'; }
+    else {
+      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires" };
+      document.title = fp.nom + " – TEPECI";
+      var ph = fp.photos || [fp.photo];
+      var pts = (fp.spec || "").split(" · ").filter(Boolean);
+      var px = fp.prix ? '<b>' + (fp.prixDes ? '<small>dès </small>' : '') + F(fp.prix) + '</b>' : '<b class="vide">Prix sur demande</b>';
+      fz.innerHTML = '<div class="ariane"><a href="index.html">Accueil</a> › <a href="' + fp.cat + '.html">' + CATN[fp.cat] + '</a> › ' + esc(fp.marque) + '</div>' +
+        '<div class="fiche"><div class="galerie"><div class="grande"><img src="' + im(ph[0]) + '" alt="' + esc(fp.nom) + '"></div>' +
+        (ph.length > 1 ? '<div class="vignettes">' + ph.map(function (x, i) { return '<button type="button" data-vg="' + i + '"' + (i ? '' : ' class="on"') + '><img src="' + im(x) + '" alt=""></button>'; }).join("") + '</div>' : '') + '</div>' +
+        '<div class="infos"><div class="marque">' + esc(fp.marque) + '</div><h1>' + esc(fp.nom) + '</h1><div class="stock">● En stock</div><div class="prix">' + px + '</div>' +
+        '<button type="button" class="ajout" data-ajout="' + fp.id + '">Ajouter au panier</button>' +
+        '<a class="wa-fiche" href="' + wa("Bonjour TEPECI, je suis intéressé(e) par : " + fp.nom + (fp.prix ? " (" + F(fp.prix) + ")" : "")) + '" target="_blank" rel="noopener">Commander ou poser une question sur WhatsApp</a>' +
+        '<ul class="plus"><li>🚚 Livraison partout en Côte d\'Ivoire</li><li>💵 Paiement à la livraison</li><li>📞 Appel de confirmation avant livraison</li></ul></div></div>' +
+        (pts.length ? '<section class="carac"><h2>Caractéristiques</h2><table>' + [["Marque", fp.marque], ["Catégorie", CATN[fp.cat]]].concat(pts.map(function (t) { var m = t.match(/^(Écran|Coloris|Batterie)\s*:?\s*(.*)$/i); return m && m[2] ? [m[1].charAt(0).toUpperCase() + m[1].slice(1), m[2]] : ["", t]; })).map(function (r) { return r[0] ? '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>' : '<tr><td colspan="2">✔ ' + esc(r[1]) + '</td></tr>'; }).join("") + '</table></section>' : '') +
+        '<section class="bloc"><h2>Vous aimerez aussi</h2><div class="grid" style="margin-top:24px">' + T.produits.filter(function (x) { return x.cat === fp.cat && x.id !== fp.id && x.prix; }).slice(0, 4).map(carte).join("") + '</div></section>';
+      fz.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-vg]"); if (!b) return;
+        $(".grande img", fz).src = im(ph[+b.getAttribute("data-vg")]);
+        $$("[data-vg]", fz).forEach(function (x) { x.className = x === b ? "on" : ""; });
+      });
+    }
+  }
   majPastille();
 })();
