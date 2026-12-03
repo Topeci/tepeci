@@ -352,3 +352,13 @@ button.ajout:hover{background:var(--bleu2)}
  .nl .wrap{gap:14px}.nl b{font-size:26px}.nl form{flex-basis:auto}
  .foot .wrap{grid-template-columns:1fr;padding-top:36px}.cat3>div{grid-template-columns:1fr 1fr}
 }
+
+/* harmonisation : un seul bleu (charte TEPECI #009FE3) */
+.chat{background:var(--bleu)}.chat p{color:#fff}.chat h2{color:#fff}
+.chat .l button,.chat .l a{color:var(--bleu2)}
+.vid{background:var(--bleu)}.vid p{color:#fff}.vid .vb a,.vid .vb button{background:#fff;color:var(--bleu2)}
+.nl{background:var(--bleu)}
+.foot,.foot h4,.foot b,.foot h5,.foot a{color:var(--marine)}
+.foot .fbtn{background:var(--bleu);color:#fff}.foot .fbtn:hover{background:var(--bleu2)}
+.fbas{background:var(--bleu);color:#fff}
+.re i{border-color:#FFD98A}
