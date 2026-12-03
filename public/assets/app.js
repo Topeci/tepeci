@@ -5,6 +5,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function F(n) { return n.toLocaleString("fr-FR").replace(/[  ]/g, " ") + " FCFA"; }
   function prod(id) { return T.produits.filter(function (p) { return p.id === id; })[0]; }
+  function im(x) { return /^https?:/.test(x) ? x : "assets/p/" + x + ".jpg"; }
   function wa(msg) { return "https://wa.me/" + T.whatsapp + "?text=" + encodeURIComponent(msg); }
 
   // ----- panier (stocké dans le navigateur)
@@ -28,7 +29,7 @@
   function carte(p) {
     var badge = p.ancien && p.prix ? '<span class="remise">-' + Math.round(100 - p.prix * 100 / p.ancien) + '%</span>' : (p.nouveau ? '<span class="nouv">NOUVEAU</span>' : "");
     var prix = p.prix ? (p.ancien ? '<b class="r">' + F(p.prix) + '</b><s>' + F(p.ancien) + '</s>' : '<b>' + (p.prixDes ? '<small style="font-size:12px;font-weight:700;color:var(--douce)">dès </small>' : '') + F(p.prix) + '</b>') : '<b class="vide">Prix sur demande</b>';
-    return '<article class="card"><div class="img"' + (p.photos ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="assets/p/' + p.photo + '.jpg" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
+    return '<article class="card"><div class="img"' + (p.photos ? ' data-photos="' + p.photos.join(",") + '" data-i="0" role="button" tabindex="0" aria-label="Photo suivante"' : '') + '><img class="' + (p.fit === "contain" ? "contain" : "") + '" src="' + im(p.photo) + '" alt="' + esc(p.nom) + '" loading="lazy">' + badge + (p.photos ? '<span class="dots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join("") + '</span>' : '') + '</div>' +
       '<div class="body"><div class="marque">' + esc(p.marque) + '</div><h3 class="nom">' + esc(p.nom) + '</h3>' + (p.spec ? '<p class="spec">' + esc(p.spec) + '</p>' : '') + '<div class="stock">● En stock</div>' +
       '<div class="prix">' + prix + '</div><button type="button" class="ajout" data-ajout="' + p.id + '">Ajouter au panier</button></div></article>';
   }
@@ -73,7 +74,7 @@
     var b = e.target.closest("[data-ajout]"); if (b) ajouter(b.getAttribute("data-ajout"));
     var g = e.target.closest("[data-photos]");
     if (g) { var l = g.getAttribute("data-photos").split(","), i = (+g.getAttribute("data-i") + 1) % l.length; g.setAttribute("data-i", i);
-      g.querySelector("img").src = "assets/p/" + l[i] + ".jpg"; g.querySelectorAll(".dots i").forEach(function (d, k) { d.className = k === i ? "on" : ""; }); }
+      g.querySelector("img").src = im(l[i]); g.querySelectorAll(".dots i").forEach(function (d, k) { d.className = k === i ? "on" : ""; }); }
   });
 
   // sélection par identifiants : data-ids="a,b,c"
@@ -111,7 +112,7 @@
       $("#vide").hidden = !!p.length; $("#plein").hidden = !p.length;
       $("#lignes").innerHTML = p.map(function (l) {
         var x = prod(l.id); if (!x) return "";
-        return '<div class="ligne"><img src="assets/p/' + x.photo + '.jpg" alt=""><div class="l-info"><b>' + esc(x.nom) + '</b><span>' + (x.prix ? F(x.prix) : "Prix sur demande") + '</span>' +
+        return '<div class="ligne"><img src="' + im(x.photo) + '" alt=""><div class="l-info"><b>' + esc(x.nom) + '</b><span>' + (x.prix ? F(x.prix) : "Prix sur demande") + '</span>' +
           '<div class="qte"><button type="button" data-moins="' + l.id + '" aria-label="Retirer un">−</button><span>' + l.q + '</span><button type="button" data-plus="' + l.id + '" aria-label="Ajouter un">+</button><button type="button" class="suppr" data-suppr="' + l.id + '">Supprimer</button></div></div>' +
           '<b class="l-total">' + (x.prix ? F(x.prix * l.q) : "—") + '</b></div>';
       }).join("");
