@@ -38,6 +38,16 @@
     var cat = g.getAttribute("data-cat"), lim = +g.getAttribute("data-limite") || 0, filtre = "Tous", tri = "nouv";
     var tous = T.produits.filter(function (p) { return p.cat === cat; });
     var compte = $("[data-compte]");
+    if (!lim) {
+      var qs = new URLSearchParams(location.search), qf = qs.get("f"), qm = qs.get("m");
+      if (qm) { tous = tous.filter(function (p) { return p.marque === qm; }); var h = $(".titre h1"); if (h) h.textContent = "Tablettes " + qm; }
+      if (qf && $$("[data-filtre]").some(function (x) { return x.getAttribute("data-filtre") === qf; })) {
+        filtre = qf;
+        $$("[data-filtre]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filtre") === qf ? "true" : "false"); });
+        var on = qf === "Enfant" ? "tablettes.html?f=Enfant" : (qf === "Ado & adulte" ? "tablettes.html?f=Ado%20%26%20adulte" : "");
+        $$(".nav a").forEach(function (a) { if (on && a.getAttribute("href") === on) { a.classList.add("on"); a.setAttribute("aria-current", "page"); } });
+      }
+    }
     function rendre() {
       var l = tous.filter(function (p) { return filtre === "Tous" || p.tags.indexOf(filtre) !== -1; });
       l = l.slice().sort(function (a, b) {
@@ -66,13 +76,17 @@
       g.querySelector("img").src = "assets/p/" + l[i] + ".jpg"; g.querySelectorAll(".dots i").forEach(function (d, k) { d.className = k === i ? "on" : ""; }); }
   });
 
+  // sélection par identifiants : data-ids="a,b,c"
+  $$("[data-ids]").forEach(function (g) {
+    g.innerHTML = g.getAttribute("data-ids").split(",").map(prod).filter(Boolean).map(carte).join("");
+  });
+
   // recherche
-  var f = $("#recherche");
-  if (f) f.addEventListener("submit", function (e) {
-    e.preventDefault(); var q = $("#q").value.trim().toLowerCase(); if (!q) return;
+  $$("[data-recherche]").forEach(function (f) { f.addEventListener("submit", function (e) {
+    e.preventDefault(); var q = f.q.value.trim().toLowerCase(); if (!q) return;
     var r = T.produits.filter(function (p) { return (p.nom + " " + (p.spec||"") + " " + p.marque + " " + p.cat + " " + p.tags.join(" ")).toLowerCase().indexOf(q) !== -1; });
     var m = $("main"); m.innerHTML = '<div class="wrap"><div class="ariane"><a href="index.html">Accueil</a> › Recherche</div><div class="titre"><h1>« ' + esc(q) + ' »</h1><span>' + r.length + ' résultat(s)</span></div><div class="grid" style="margin-top:20px">' + (r.length ? r.map(carte).join("") : '<p class="vide-liste">Aucun résultat. Écris-nous sur WhatsApp, on l\'a peut-être en stock.</p>') + '</div></div>';
-  });
+  }); });
 
   // menu mobile
   var burger = $(".burger"), nav = $(".nav");
@@ -137,5 +151,75 @@
     });
     rendrePanier();
   }
+
+  // marques : flèches du carrousel
+  $$("[data-fl]").forEach(function (b) { b.addEventListener("click", function () {
+    var r = $(".marques .rail"); r.scrollBy({ left: (+b.getAttribute("data-fl")) * r.clientWidth * 0.8, behavior: "smooth" }); }); });
+
+  // bons plans WhatsApp
+  var nl = $("#bons-plans");
+  if (nl) nl.addEventListener("submit", function (e) {
+    e.preventDefault(); var n = nl.querySelector("input").value.trim();
+    window.open(wa("Bonjour TEPECI, je veux recevoir vos bons plans sur WhatsApp. Mon numéro : " + n), "_blank", "noopener");
+  });
+
+  // ----- Awa, l'assistante (réponses toutes prêtes + relais WhatsApp)
+  var awa, fil;
+  function lien(p) { return '<a href="#" data-voir="' + p.id + '">' + esc(p.nom) + '</a>' + (p.prix ? " – " + (p.prixDes ? "dès " : "") + F(p.prix) : ""); }
+  function dire(h, choix) {
+    var m = document.createElement("div"); m.className = "m a"; m.innerHTML = h; fil.appendChild(m);
+    if (choix) { var c = document.createElement("div"); c.className = "ch"; c.innerHTML = choix; fil.appendChild(c); }
+    fil.scrollTop = fil.scrollHeight;
+  }
+  function moi(t) { var m = document.createElement("div"); m.className = "m u"; m.textContent = t; fil.appendChild(m); }
+  var MENU = '<button data-r="age">Quelle tablette pour mon enfant ?</button><button data-r="livraison">Livraison et paiement</button><button data-r="sav">Garantie / SAV</button><button data-r="suivi">Suivre ma commande</button><button data-r="mg">Tenues de Mardi Gras</button>';
+  var WA = function (t) { return '<a class="g" href="' + wa(t) + '" target="_blank" rel="noopener">Parler à un conseiller sur WhatsApp</a>'; };
+  var R = {
+    menu: function () { dire("Je peux vous aider pour :", MENU); },
+    age: function () { dire("Quel âge a votre enfant ?", '<button data-r="a1">3 à 6 ans</button><button data-r="a2">7 à 12 ans</button><button data-r="a3">13 ans et +</button>'); },
+    a1: function () { reco(["lt-a88","fltbry-f300","lt-e2"], "Pour les petits, je conseille une tablette 7 pouces avec coque à poignées et contrôle parental :"); },
+    a2: function () { reco(["boat-b704","lt-e2","discover-ivery-80"], "De 7 à 12 ans, une tablette solide avec Play Store et jeux éducatifs :"); },
+    a3: function () { reco(["lt-i17-pro-max","discover-ivery-80"], "Pour un ado, une grande tablette avec clavier, pratique pour l'école :"); },
+    livraison: function () {
+      dire("Nous livrons <b>partout en Côte d'Ivoire</b> et vous payez <b>à la livraison</b>.<br>À Abidjan : de 1 000 à 3 000 FCFA selon la commune (Cocody 1 000, Yopougon 2 000…).<br>Intérieur du pays : envoi par car, 2 000 FCFA par article.<br><a href=\"livraison.html\">Voir tous les tarifs</a>", '<button data-r="menu">Autre question</button>' + WA("Bonjour TEPECI, j'ai une question sur la livraison."));
+    },
+    sav: function () { dire("Un souci avec un produit ? Envoyez-nous une photo ou une courte vidéo du problème sur WhatsApp, avec l'article acheté : un conseiller vous dit quoi faire.", WA("Bonjour TEPECI, j'ai un souci avec un produit acheté chez vous : ") + '<button data-r="menu">Autre question</button>'); },
+    suivi: function () { dire("Après votre commande, on vous appelle pour fixer le jour de livraison. Pour savoir où en est votre colis, écrivez-nous avec votre nom :", WA("Bonjour TEPECI, je voudrais suivre ma commande. Mon nom : ") + '<button data-r="menu">Autre question</button>'); },
+    mg: function () { dire("Nous avons des tenues pilote, hôtesse, docteur, infirmière, gendarme, chantier, robes et super-héros. <a href=\"mardi-gras.html\">Voir les tenues</a>. Pour la taille, dites-nous l'âge de l'enfant sur WhatsApp.", WA("Bonjour TEPECI, je cherche une tenue de Mardi Gras pour un enfant de  ans.") + '<button data-r="menu">Autre question</button>'); }
+  };
+  function reco(ids, t) {
+    dire(t + "<br>" + ids.map(prod).filter(Boolean).map(function (p) { return "• " + lien(p); }).join("<br>"), '<a href="tablettes.html">Toutes les tablettes</a>' + WA("Bonjour TEPECI, j'aimerais un conseil pour choisir une tablette.") + '<button data-r="menu">Autre question</button>');
+  }
+  function ouvrir(sujet) {
+    if (!awa) {
+      awa = document.createElement("div"); awa.className = "awa"; awa.setAttribute("role", "dialog"); awa.setAttribute("aria-label", "Assistante Awa");
+      awa.innerHTML = '<header><span class="av">A</span><div><b>Awa · TEPECI</b><small>Assistante · un conseiller prend le relais sur WhatsApp</small></div><button type="button" aria-label="Fermer">×</button></header><div class="fil" aria-live="polite"></div><form><input placeholder="Écrivez votre question…" aria-label="Votre question"><button type="submit">Envoyer</button></form>';
+      document.body.appendChild(awa); fil = $(".fil", awa);
+      $("header button", awa).addEventListener("click", function () { awa.hidden = true; });
+      awa.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-r]"); if (b) { moi(b.textContent); R[b.getAttribute("data-r")](); return; }
+        var v = e.target.closest("[data-voir]"); if (v) { e.preventDefault(); var p = prod(v.getAttribute("data-voir")); location.href = (p.cat === "tablettes" ? "tablettes" : p.cat) + ".html?q=" + encodeURIComponent(p.id); }
+      });
+      $("form", awa).addEventListener("submit", function (e) {
+        e.preventDefault(); var i = $("input", awa), t = i.value.trim(); if (!t) return; moi(t); i.value = ""; var q = t.toLowerCase();
+        if (/livr|frais|commune|abidjan|payer|paie|paiement|prix de livraison/.test(q)) R.livraison();
+        else if (/garantie|sav|panne|cass|marche pas|souci|problème|probleme|répar|repar/.test(q)) R.sav();
+        else if (/suivi|suivre|commande|colis|quand/.test(q)) R.suivi();
+        else if (/mardi|tenue|déguis|deguis|carnaval|costume/.test(q)) R.mg();
+        else if (/ans|âge|age|enfant|bébé|bebe|ado|tablette|choisir|conseil/.test(q)) R.age();
+        else dire("Je transmets votre question à un conseiller : il vous répond sur WhatsApp.", '<a class="g" href="' + wa("Bonjour TEPECI, " + t) + '" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button data-r="menu">Autre question</button>');
+      });
+      dire("Bonjour 👋 Je suis Awa, l'assistante TEPECI. Je vous aide à choisir une tablette, et je réponds sur la livraison et le SAV.", MENU);
+    }
+    awa.hidden = false;
+    if (sujet && R[sujet]) { moi({age:"Quelle tablette pour mon enfant ?",livraison:"Livraison et paiement",sav:"Garantie / SAV",suivi:"Suivre ma commande"}[sujet] || ""); R[sujet](); }
+  }
+  $$("[data-awa]").forEach(function (b) { b.addEventListener("click", function () {
+    if (awa && !awa.hidden && b.classList.contains("awa-btn")) { awa.hidden = true; return; }
+    ouvrir(b.getAttribute("data-awa")); }); });
+
+  // ?q=identifiant : affiche le produit en tête
+  var qid = new URLSearchParams(location.search).get("q");
+  if (qid && prod(qid)) { var gg = $("[data-cat]"); if (gg && !gg.getAttribute("data-limite")) { var c = document.createElement("div"); c.innerHTML = carte(prod(qid)); var el = c.firstChild; el.style.outline = "3px solid var(--orange)"; gg.insertBefore(el, gg.firstChild); } }
   majPastille();
 })();
