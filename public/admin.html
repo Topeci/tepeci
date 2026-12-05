@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – TEPECI</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#009FE3">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/admin.css?v=1">
+</head><body>
+
+<!-- Connexion -->
+<section id="ecran-connexion" class="connexion" hidden>
+  <form id="f-connexion" class="carte-connexion">
+    <img src="assets/logo-tepeci.png" alt="TEPECI" width="120" height="72">
+    <h1>Espace admin</h1>
+    <p class="aide" id="txt-connexion">Connecte-toi avec ton e-mail et ton mot de passe.</p>
+    <label>E-mail<input type="email" id="c-email" autocomplete="username" required></label>
+    <label id="lab-mdp">Mot de passe<input type="password" id="c-mdp" autocomplete="current-password" minlength="8"></label>
+    <button class="btn" type="submit" id="b-connexion">Se connecter</button>
+    <p class="msg" id="c-msg" hidden></p>
+    <div class="liens"><button type="button" class="lien" id="b-creer">Première fois ? Créer mon mot de passe</button><button type="button" class="lien" id="b-oubli">Mot de passe oublié</button></div>
+  </form>
+</section>
+
+<!-- Nouveau mot de passe (lien reçu par mail) -->
+<section id="ecran-mdp" class="connexion" hidden>
+  <form id="f-mdp" class="carte-connexion">
+    <img src="assets/logo-tepeci.png" alt="TEPECI" width="120" height="72">
+    <h1>Nouveau mot de passe</h1>
+    <label>Mot de passe (8 caractères minimum)<input type="password" id="n-mdp" autocomplete="new-password" minlength="8" required></label>
+    <button class="btn" type="submit">Enregistrer</button>
+    <p class="msg" id="n-msg" hidden></p>
+  </form>
+</section>
+
+<!-- Application -->
+<div id="app" hidden>
+  <header class="barre">
+    <button class="burger" id="b-menu" aria-label="Menu">☰</button>
+    <a href="admin.html" class="marque"><img src="assets/logo-tepeci.png" alt="" width="60" height="36"><span>Admin</span></a>
+    <div class="moi"><span id="moi-email"></span><a href="index.html" target="_blank" class="btn-l">Voir le site</a><button class="btn-l" id="b-deco">Déconnexion</button></div>
+  </header>
+  <nav class="menu" id="menu">
+    <a href="#tableau" data-v="tableau" data-chiffres>📊 Tableau de bord</a>
+    <a href="#commandes" data-v="commandes">🧾 Commandes <b class="pill" id="nb-nouvelles" hidden></b></a>
+    <a href="#produits" data-v="produits">📦 Produits</a>
+    <a href="#clients" data-v="clients">👪 Clients</a>
+    <a href="#fournisseurs" data-v="fournisseurs" data-chiffres>🤝 Fournisseurs</a>
+    <a href="#equipe" data-v="equipe" data-proprio>⚙️ Équipe et réglages</a>
+  </nav>
+  <main class="contenu" id="vue"></main>
+</div>
+
+<div class="panneau-fond" id="fond" hidden></div>
+<aside class="panneau" id="panneau" hidden aria-modal="true" role="dialog"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/supabase.js"></script>
+<script src="assets/catalogue.js?v=13"></script>
+<script src="assets/admin.js?v=1"></script>
+</body></html>

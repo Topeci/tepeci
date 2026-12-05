@@ -1,4 +1,4 @@
-(function () {
+function TEPECI_demarrer() {
   var T = window.TEPECI;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -135,20 +135,51 @@
     zone.addEventListener("change", rendrePanier);
     $("#commande").addEventListener("submit", function (e) {
       e.preventDefault();
-      var err = $("#erreur"), fr = frais(), d = {};
-      ["nom", "tel", "ville", "repere"].forEach(function (k) { d[k] = $("#" + k).value.trim(); });
+      var err = $("#erreur"), fr = frais(), d = {}, bouton = $("#commande button[type=submit]") || $("#commande .valider");
+      ["nom", "tel", "ville", "repere"].forEach(function (k) { var el = $("#" + k); d[k] = el ? el.value.trim() : ""; });
       if (!d.nom || d.tel.replace(/\D/g, "").length < 8) { err.textContent = "Indique ton nom et un numéro de téléphone valide."; err.hidden = false; return; }
       if (!fr) { err.textContent = "Choisis le mode de livraison" + (($("input[name=mode]:checked") || {}).value === "abidjan" ? " et ta commune." : "."); err.hidden = false; return; }
       err.hidden = true;
+      var mode = ($("input[name=mode]:checked") || {}).value;
       var p = lire(), lignes = p.map(function (l) { var x = prod(l.id); return "• " + l.q + " × " + x.nom + (x.prix ? " (" + F(x.prix * l.q) + ")" : " (prix à confirmer)"); });
-      var msg = "Bonjour TEPECI, voici ma commande :\n" + lignes.join("\n") +
-        "\n\nLivraison : " + fr.txt + " – " + F(fr.m) +
-        "\nTotal : " + $("#tot").textContent +
-        "\n\nNom : " + d.nom + "\nTéléphone : " + d.tel + (d.ville ? "\nVille / quartier : " + d.ville : "") + (d.repere ? "\nRepère : " + d.repere : "") +
-        "\n\nPaiement à la livraison.";
-      window.open(wa(msg), "_blank", "noopener");
-      $("#merci").hidden = false; $("#plein").hidden = true;
-      ecrire([]);
+      var total = $("#tot").textContent;
+      function message(num) {
+        return "Bonjour TEPECI, voici ma commande" + (num ? " n° " + num : "") + " :\n" + lignes.join("\n") +
+          "\n\nLivraison : " + fr.txt + " – " + F(fr.m) + "\nTotal : " + total +
+          "\n\nNom : " + d.nom + "\nTéléphone : " + d.tel + (d.ville ? "\nVille / quartier : " + d.ville : "") + (d.repere ? "\nRepère : " + d.repere : "") +
+          "\n\nPaiement à la livraison.";
+      }
+      // on ouvre WhatsApp tout de suite (sinon le téléphone bloque la fenêtre), puis on enregistre la commande
+      var fen = null; try { fen = window.open("", "_blank"); } catch (x) {}
+      if (bouton) bouton.disabled = true;
+      var S = T.supabase, fini = false;
+      function terminer(num) {
+        if (fini) return; fini = true;
+        var url = wa(message(num));
+        if (fen && !fen.closed) fen.location.href = url; else window.location.href = url;
+        $("#merci").hidden = false; $("#plein").hidden = true;
+        var n = $("#merci [data-num]"); if (n && num) n.textContent = "Commande n° " + num;
+        ecrire([]);
+        if (bouton) bouton.disabled = false;
+      }
+      setTimeout(function () { terminer(null); }, 6000);
+      var payload = { nom: d.nom, tel: d.tel, ville: d.ville, repere: d.repere, mode: mode, commune: mode === "abidjan" ? $("#commune").value : null,
+        articles: p.map(function (l) { return { id: l.id, q: l.q }; }) };
+      function mail(num) {
+        if (!T.emailCommandes) return;
+        try {
+          fetch("https://formsubmit.co/ajax/" + T.emailCommandes, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ _subject: "Nouvelle commande TEPECI " + (num || "") + " – " + d.nom, _template: "table", _captcha: "false",
+              "Commande": num || "(non enregistrée)", "Client": d.nom, "Téléphone": d.tel, "Livraison": fr.txt + " – " + F(fr.m),
+              "Ville / quartier": d.ville || "-", "Repère": d.repere || "-", "Articles": lignes.join(" | "), "Total": total,
+              "Admin": location.origin + "/admin" }) }).catch(function () {});
+        } catch (x) {}
+      }
+      if (!S || !window.fetch) { mail(null); return terminer(null); }
+      fetch(S.url + "/rest/v1/rpc/passer_commande", { method: "POST", headers: { apikey: S.key, "Content-Type": "application/json" }, body: JSON.stringify({ p: payload }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (num) { mail(num); terminer(num); })
+        .catch(function () { mail(null); terminer(null); });
     });
     rendrePanier();
   }
@@ -256,4 +287,20 @@
     var v = b.parentNode.querySelector("video"); if (v.paused) { v.play(); b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'; b.setAttribute("aria-label", "Mettre la vidéo en pause"); }
     else { v.pause(); b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; b.setAttribute("aria-label", "Lire la vidéo"); } }); });
   majPastille();
+}
+
+// Chargement des produits depuis la base TEPECI (sinon : catalogue intégré)
+(function () {
+  var T = window.TEPECI, S = T && T.supabase, lance = false;
+  function go() { if (lance) return; lance = true; TEPECI_demarrer(); }
+  if (!S || !window.fetch) return go();
+  var minuteur = setTimeout(go, 3500);
+  fetch(S.url + "/rest/v1/produits?select=id,cat,marque,nom,spec,descr,prix,prix_des,ancien,photo,photos,tags,nouveau&actif=eq.true&order=ordre.asc,created_at.asc", { headers: { apikey: S.key } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (rows) {
+      if (lance || !rows || !rows.length) return;
+      T.produits = rows.map(function (p) { return { id: p.id, cat: p.cat, marque: p.marque, nom: p.nom, spec: p.spec || "", desc: p.descr || null, prix: p.prix, prixDes: p.prix_des, ancien: p.ancien, photo: p.photo, photos: p.photos && p.photos.length ? p.photos : [p.photo], fit: "contain", nouveau: p.nouveau, tags: p.tags || [] }; });
+      clearTimeout(minuteur); go();
+    })
+    .catch(function () { clearTimeout(minuteur); go(); });
 })();

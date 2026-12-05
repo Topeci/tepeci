@@ -6,6 +6,8 @@
   tags : mots utilisés par les filtres de la page
 */
 window.TEPECI = {
+  supabase: { url: "https://osupkpiheijamncwvlmj.supabase.co", key: "sb_publishable_FYQ9FlB_k7el8byri6O0oQ_qR2AH53h" },
+  emailCommandes: "bonnysoroboua@gmail.com",
   whatsapp: "2250708432774",
   whatsappAffiche: "07 08 43 27 74",
 
