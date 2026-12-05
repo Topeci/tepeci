@@ -13,10 +13,35 @@ function TEPECI_demarrer() {
   function ecrire(p) { try { localStorage.setItem("tepeci-panier", JSON.stringify(p)); } catch (e) {} majPastille(); }
   function nbArticles() { return lire().reduce(function (s, l) { return s + l.q; }, 0); }
   function majPastille() { var n = nbArticles(); $$(".pastille").forEach(function (b) { b.textContent = n; b.hidden = !n; }); }
-  function ajouter(id) {
+  function ajouterQ(id, q) {
     var p = lire(), l = p.filter(function (x) { return x.id === id; })[0];
-    if (l) l.q++; else p.push({ id: id, q: 1 });
-    ecrire(p); toast("Ajouté au panier");
+    if (l) l.q += q; else p.push({ id: id, q: q });
+    ecrire(p);
+  }
+  // fenêtre « Choisissez la quantité » puis « Produit ajouté au panier »
+  function fenetre(html) {
+    var f = document.createElement("div"); f.className = "mdl-fond"; f.innerHTML = '<div class="mdl" role="dialog" aria-modal="true"><button type="button" class="x" aria-label="Fermer">×</button>' + html + "</div>";
+    function fermer() { f.remove(); document.removeEventListener("keydown", esc2); }
+    function esc2(e) { if (e.key === "Escape") fermer(); }
+    f.addEventListener("click", function (e) { if (e.target === f || e.target.closest(".x") || e.target.closest("[data-fermer]")) fermer(); });
+    document.addEventListener("keydown", esc2);
+    document.body.appendChild(f); return { el: f, fermer: fermer };
+  }
+  function ajouter(id) {
+    var x = prod(id); if (!x) return;
+    var q = 1;
+    var vig = '<div class="vig"><img src="' + im(x.photo) + '" alt=""></div>';
+    var w = fenetre(vig + "<h3>Choisissez la quantité</h3><p class=\"pn\">" + esc(x.nom) + '</p><p class="ps">Combien d\'exemplaires souhaitez-vous ajouter ?</p>' +
+      '<div class="qt"><button type="button" data-m aria-label="Moins">−</button><output>1</output><button type="button" class="plus" data-p aria-label="Plus">+</button></div>' +
+      '<button type="button" class="b1" data-ok>🛒 Ajouter 1 au panier</button>');
+    function maj() { $("output", w.el).textContent = q; $("[data-ok]", w.el).textContent = "🛒 Ajouter " + q + " au panier"; }
+    $("[data-m]", w.el).addEventListener("click", function () { q = Math.max(1, q - 1); maj(); });
+    $("[data-p]", w.el).addEventListener("click", function () { q = Math.min(20, q + 1); maj(); });
+    $("[data-ok]", w.el).addEventListener("click", function () {
+      ajouterQ(id, q); w.fermer();
+      fenetre(vig + "<h3>Produit ajouté au panier ❤️</h3><p class=\"pn\">" + q + " × " + esc(x.nom) + '</p><p class="ps">Votre sélection a bien été ajoutée au panier.</p>' +
+        '<a class="b1" href="panier.html">Aller au panier</a><button type="button" class="b2" data-fermer>Continuer mes achats</button>');
+    });
   }
   function toast(t) {
     var el = $(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
@@ -120,7 +145,9 @@ function TEPECI_demarrer() {
       p.forEach(function (l) { var x = prod(l.id); if (x && x.prix) sous += x.prix * l.q; else inconnu = true; });
       var fr = frais();
       $("#st").textContent = inconnu ? (sous ? F(sous) + " + prix à confirmer" : "Prix confirmé par téléphone") : F(sous);
-      $("#liv").textContent = fr ? F(fr.m) : "Choisis la livraison";
+      $("#liv").textContent = fr ? F(fr.m) : "À choisir";
+      if ($("#nb")) $("#nb").textContent = nbArticles();
+      var bv = $("#b-valider"); if (bv) bv.setAttribute("aria-disabled", fr ? "false" : "true");
       $("#tot").textContent = fr && !inconnu ? F(sous + fr.m) : (fr ? (sous ? F(sous + fr.m) + " + articles à confirmer" : "Confirmé par téléphone") : "—");
       $("#bloc-commune").hidden = ($("input[name=mode]:checked") || {}).value !== "abidjan";
     }
@@ -135,51 +162,56 @@ function TEPECI_demarrer() {
     zone.addEventListener("change", rendrePanier);
     $("#commande").addEventListener("submit", function (e) {
       e.preventDefault();
-      var err = $("#erreur"), fr = frais(), d = {}, bouton = $("#commande button[type=submit]") || $("#commande .valider");
-      ["nom", "tel", "ville", "repere"].forEach(function (k) { var el = $("#" + k); d[k] = el ? el.value.trim() : ""; });
-      if (!d.nom || d.tel.replace(/\D/g, "").length < 8) { err.textContent = "Indique ton nom et un numéro de téléphone valide."; err.hidden = false; return; }
-      if (!fr) { err.textContent = "Choisis le mode de livraison" + (($("input[name=mode]:checked") || {}).value === "abidjan" ? " et ta commune." : "."); err.hidden = false; return; }
+      var err = $("#erreur"), fr = frais(), d = {}, bouton = $("#b-valider");
+      ["nom", "prenom", "email", "tel", "ville", "repere"].forEach(function (k) { var el = $("#" + k); d[k] = el ? el.value.trim() : ""; });
+      function stop(t, champ) { err.textContent = t; err.hidden = false; if (champ && $("#" + champ)) $("#" + champ).focus(); }
+      if (!fr) return stop("Choisissez un mode de livraison" + (($("input[name=mode]:checked") || {}).value === "abidjan" ? " et votre commune" : "") + " pour valider la commande.");
+      if (!d.nom) return stop("Indiquez votre nom.", "nom");
+      if (!d.prenom) return stop("Indiquez votre prénom.", "prenom");
+      if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return stop("L'adresse e-mail n'est pas valide.", "email");
+      if (d.tel.replace(/\D/g, "").length < 8) return stop("Indiquez un numéro de téléphone valide.", "tel");
+      if (!d.ville) return stop("Indiquez votre ville ou votre quartier.", "ville");
+      if (!$("#cgv").checked) return stop("Merci d'accepter les conditions générales de vente.");
       err.hidden = true;
       var mode = ($("input[name=mode]:checked") || {}).value;
-      var p = lire(), lignes = p.map(function (l) { var x = prod(l.id); return "• " + l.q + " × " + x.nom + (x.prix ? " (" + F(x.prix * l.q) + ")" : " (prix à confirmer)"); });
-      var total = $("#tot").textContent;
-      function message(num) {
-        return "Bonjour TEPECI, voici ma commande" + (num ? " n° " + num : "") + " :\n" + lignes.join("\n") +
-          "\n\nLivraison : " + fr.txt + " – " + F(fr.m) + "\nTotal : " + total +
-          "\n\nNom : " + d.nom + "\nTéléphone : " + d.tel + (d.ville ? "\nVille / quartier : " + d.ville : "") + (d.repere ? "\nRepère : " + d.repere : "") +
-          "\n\nPaiement à la livraison.";
-      }
-      // on ouvre WhatsApp tout de suite (sinon le téléphone bloque la fenêtre), puis on enregistre la commande
-      var fen = null; try { fen = window.open("", "_blank"); } catch (x) {}
-      if (bouton) bouton.disabled = true;
-      var S = T.supabase, fini = false;
-      function terminer(num) {
-        if (fini) return; fini = true;
-        var url = wa(message(num));
-        if (fen && !fen.closed) fen.location.href = url; else window.location.href = url;
-        $("#merci").hidden = false; $("#plein").hidden = true;
-        var n = $("#merci [data-num]"); if (n && num) n.textContent = "Commande n° " + num;
-        ecrire([]);
-        if (bouton) bouton.disabled = false;
-      }
-      setTimeout(function () { terminer(null); }, 6000);
-      var payload = { nom: d.nom, tel: d.tel, ville: d.ville, repere: d.repere, mode: mode, commune: mode === "abidjan" ? $("#commune").value : null,
+      var p = lire(), lignes = p.map(function (l) { var x = prod(l.id); return l.q + " × " + x.nom + (x.prix ? " (" + F(x.prix * l.q) + ")" : " (prix à confirmer)"); });
+      var total = $("#tot").textContent, S = T.supabase;
+      bouton.disabled = true; bouton.textContent = "Envoi en cours…";
+      var payload = { nom: d.nom, prenom: d.prenom, email: d.email, tel: d.tel, ville: d.ville, repere: d.repere, mode: mode,
+        commune: mode === "abidjan" ? $("#commune").value : null, cgv: true,
+        offres_whatsapp: $("#opt-wa").checked, offres_email: $("#opt-mail").checked,
         articles: p.map(function (l) { return { id: l.id, q: l.q }; }) };
       function mail(num) {
-        if (!T.emailCommandes) return;
-        try {
-          fetch("https://formsubmit.co/ajax/" + T.emailCommandes, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ _subject: "Nouvelle commande TEPECI " + (num || "") + " – " + d.nom, _template: "table", _captcha: "false",
-              "Commande": num || "(non enregistrée)", "Client": d.nom, "Téléphone": d.tel, "Livraison": fr.txt + " – " + F(fr.m),
-              "Ville / quartier": d.ville || "-", "Repère": d.repere || "-", "Articles": lignes.join(" | "), "Total": total,
-              "Admin": location.origin + "/admin" }) }).catch(function () {});
-        } catch (x) {}
+        if (!T.emailCommandes) return Promise.resolve();
+        var corps = { _subject: "Nouvelle commande TEPECI " + (num || "") + " – " + d.prenom + " " + d.nom, _template: "table", _captcha: "false",
+          "Commande": num || "(non enregistrée dans l'admin)", "Nom": d.nom, "Prénom": d.prenom, "Téléphone": d.tel, "E-mail": d.email || "-",
+          "Livraison": fr.txt + " – " + F(fr.m), "Ville / quartier": d.ville, "Repère": d.repere || "-",
+          "Articles": lignes.join(" | "), "Total à payer": total,
+          "Offres WhatsApp": $("#opt-wa").checked ? "oui" : "non", "Offres e-mail": $("#opt-mail").checked ? "oui" : "non",
+          "Admin": location.origin + "/admin" };
+        if (d.email) {
+          corps.email = d.email;
+          corps._autoresponse = "Bonjour " + d.prenom + ",\n\nMerci pour votre commande " + (num || "") + " chez TEPECI !\n\n" + lignes.join("\n") +
+            "\nLivraison : " + fr.txt + " – " + F(fr.m) + "\nTotal à payer à la livraison : " + total +
+            "\n\nNotre équipe vous appelle très vite pour confirmer et organiser la livraison.\nUne question ? WhatsApp : 07 08 43 27 74\n\nL'équipe TEPECI";
+        }
+        return fetch("https://formsubmit.co/ajax/" + T.emailCommandes, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) }).catch(function () {});
       }
-      if (!S || !window.fetch) { mail(null); return terminer(null); }
+      function fin(num) {
+        $("#plein").hidden = true; $(".intro-panier") && ($(".intro-panier").hidden = true); $("#merci").hidden = false;
+        $("#merci [data-num]").textContent = num ? "Commande n° " + num : "";
+        if (d.email) $("#merci [data-mailconf]").hidden = false;
+        ecrire([]); window.scrollTo(0, 0);
+      }
+      function echec(t) { bouton.disabled = false; bouton.textContent = "Valider la commande"; stop(t || "La commande n'a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp au 07 08 43 27 74."); }
+      if (!S || !window.fetch) { mail(null); return fin(null); }
       fetch(S.url + "/rest/v1/rpc/passer_commande", { method: "POST", headers: { apikey: S.key, "Content-Type": "application/json" }, body: JSON.stringify({ p: payload }) })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (num) { mail(num); terminer(num); })
-        .catch(function () { mail(null); terminer(null); });
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) {
+          if (!r.ok) return echec(r.j && r.j.message && /Trop de commandes|invalide|Commune|Panier|introuvables/.test(r.j.message) ? r.j.message : null);
+          mail(r.j); fin(r.j);
+        })
+        .catch(function () { mail(null).then(function () { fin(null); }); });
     });
     rendrePanier();
   }
@@ -260,7 +292,7 @@ function TEPECI_demarrer() {
     var fp = prod(new URLSearchParams(location.search).get("id"));
     if (!fp) { fz.innerHTML = '<p class="vide-liste">Produit introuvable. <a href="index.html" style="color:var(--bleu)">Retour à l\'accueil</a></p>'; }
     else {
-      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "High-tech et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
+      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
       document.title = fp.nom + " – TEPECI";
       var ph = fp.photos || [fp.photo];
       var pts = (fp.spec || "").split(" · ").filter(Boolean);

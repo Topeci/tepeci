@@ -364,3 +364,54 @@ button.ajout:hover{background:var(--bleu2)}
 .re i{border-color:#FFD98A}
 
 .nom{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* parcours d'achat */
+.retour{display:inline-block;color:var(--bleu);font-weight:700;margin:6px 0 8px}
+.intro-panier{color:var(--douce);max-width:760px;margin:6px 0 0}
+.panier-grid{grid-template-columns:1.15fr 1fr}
+.boite h2{font-size:24px;margin-bottom:16px}
+.st-titre{font-size:17px;margin:22px 0 12px;color:var(--marine)}
+.mode{align-items:center}
+.mode em{font-style:normal;font-weight:700;color:var(--bleu);white-space:nowrap}
+.bon{border:2px solid var(--orange);background:var(--orange2);border-radius:14px;padding:14px 18px;margin:16px 0 18px;font-size:14.5px}
+.bon b{color:#9A5B00}.bon ul{margin:8px 0 0;padding-left:20px}.bon li{margin:4px 0}
+.recap{border-top:1px solid var(--ligne);padding-top:10px}
+.recap .total b{font-family:Lemon;font-weight:400;color:var(--bleu);font-size:22px}
+.cgv{display:flex;gap:10px;align-items:flex-start;background:var(--orange2);border-radius:12px;padding:14px;margin:16px 0 12px;font-size:14.5px;cursor:pointer}
+.cgv input,.opt input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--bleu)}
+.cgv a{color:var(--bleu);font-weight:700;text-decoration:underline}
+.contact{border:1px solid var(--ligne);border-radius:14px;padding:12px 16px 14px;margin:0 0 16px}
+.contact legend{color:var(--bleu);font-weight:700;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;cursor:pointer;font-size:14.5px}
+.opt.wa{background:#EAF8EE;border:1px solid #C7EBD1}
+.opt small{display:block;color:var(--douce);font-size:13px;margin-top:2px}
+.desinscr{color:var(--douce);font-size:12.5px;display:block;margin-top:6px}
+.valider{background:var(--bleu)}.valider:hover{background:var(--bleu2)}
+.valider[aria-disabled=true]{opacity:.55}
+.merci{text-align:center;padding:50px 20px;max-width:620px;margin:0 auto}
+.merci .ok{width:72px;height:72px;border-radius:50%;background:var(--vert);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.merci h2{font-size:28px}.merci .num{font-family:Lemon;color:var(--orange);font-size:22px;margin:10px 0}
+.merci p{color:#555}.merci .petit{font-size:13.5px;color:var(--douce)}
+
+/* fenêtre ajout au panier */
+.mdl-fond{position:fixed;inset:0;background:rgba(27,33,64,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px}
+.mdl{background:#fff;border-radius:24px;width:100%;max-width:480px;padding:30px 28px 26px;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mdl .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--fond);font-size:22px;cursor:pointer}
+.mdl .vig{width:110px;height:110px;margin:0 auto 14px;border-radius:16px;background:#fff;border:1px solid var(--ligne);display:flex;align-items:center;justify-content:center;padding:8px}
+.mdl .vig img{max-width:100%;max-height:100%;object-fit:contain}
+.mdl h3{font-family:Lemon;font-weight:400;color:var(--bleu);font-size:24px;margin:0 0 8px}
+.mdl .pn{font-weight:700;color:var(--encre);margin:0 0 6px}
+.mdl .ps{color:var(--douce);margin:0 0 18px;font-size:14.5px}
+.mdl .qt{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.mdl .qt button{width:48px;height:48px;border-radius:50%;border:0;font-size:24px;cursor:pointer;background:var(--fond)}
+.mdl .qt button.plus{background:var(--bleu);color:#fff}
+.mdl .qt output{width:70px;height:52px;border:2px solid var(--ligne);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--bleu)}
+.mdl .b1,.mdl .b2{display:flex;width:100%;height:52px;border-radius:12px;align-items:center;justify-content:center;font-weight:700;font-size:16px;cursor:pointer;margin-top:10px;font-family:inherit}
+.mdl .b1{background:var(--bleu);color:#fff;border:0}.mdl .b1:hover{background:var(--bleu2)}
+.mdl .b2{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+
+/* icône panier façon TOPECI */
+.icons .panier-ic{position:relative;color:var(--bleu);display:flex}
+.icons .panier-ic svg{width:32px;height:32px}
+.icons .panier-ic .pastille{position:absolute;right:-12px;top:-10px;background:var(--orange);color:var(--encre);border:2px solid #fff}
+@media(max-width:760px){.panier-grid{grid-template-columns:1fr}.icons .panier-ic svg{width:28px;height:28px}.mdl{padding:26px 18px 20px}}

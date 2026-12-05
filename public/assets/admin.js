@@ -13,14 +13,14 @@
   function toast(t, err) { var el = $("#toast"); el.textContent = t; el.className = "toast on" + (err ? " err" : ""); clearTimeout(el._t); el._t = setTimeout(function () { el.className = "toast"; }, 3200); }
   function erreur(e) { console.error(e); toast("Erreur : " + (e && (e.message || e.error_description) || e), true); }
 
-  var CATS = { tablettes: "Tablettes", "jeux-video": "Jeux vidéo", jouets: "Jouets", culture: "Jouets culturels", "mardi-gras": "Mardi Gras", accessoires: "High-tech et accessoires" };
+  var CATS = { tablettes: "Tablettes", "jeux-video": "Jeux vidéo", jouets: "Jouets", culture: "Jouets culturels", "mardi-gras": "Mardi Gras", accessoires: "Montres et accessoires" };
   var TAGS = {
     tablettes: ["Enfant", "Ado & adulte", "7 pouces", "8 pouces et +", "5G"],
     "jeux-video": ["Consoles", "Consoles rétro", "CD de jeux", "Manettes", "Accessoires", "PlayStation", "Nintendo", "Xbox", "Réalité virtuelle"],
     jouets: ["Jeux et consoles", "Appareils photo", "Drones", "Plein air", "Loisirs créatifs", "6-9 ans", "10 ans et +"],
     culture: ["Dès 3 ans"],
     "mardi-gras": ["Métiers", "Robes", "Super-héros", "Garçon", "Fille"],
-    accessoires: ["Montres", "TV", "Audio", "Charge", "Gadgets"]
+    accessoires: ["Montres", "Gadgets"]
   };
   var STATUTS = [["nouvelle", "Nouvelle"], ["confirmee", "Confirmée"], ["en_livraison", "En livraison"], ["livree", "Livrée"], ["en_attente", "En attente"], ["annulee", "Annulée"]];
   function stLabel(s) { var x = STATUTS.filter(function (a) { return a[0] === s; })[0]; return x ? x[1] : s; }
@@ -200,7 +200,7 @@
       if (!r.data.length) { l.innerHTML = '<div class="vide">Aucune commande ici.</div>'; return; }
       l.innerHTML = '<table class="t"><thead><tr><th>N°</th><th class="masq">Date</th><th>Client</th><th class="masq">Livraison</th><th>Statut</th><th class="num">Total</th></tr></thead><tbody>' +
         r.data.map(function (c) {
-          return '<tr class="cl" data-cmd="' + c.id + '"><td><b>' + esc(c.numero) + '</b></td><td class="masq">' + D(c.created_at) + "</td><td>" + esc(c.client_nom) + '<br><small style="color:var(--douce)">' + esc(c.client_tel) + '</small></td><td class="masq">' + esc(c.mode === "abidjan" ? c.commune : "Intérieur" + (c.ville ? " – " + c.ville : "")) + "</td><td>" + badge(c.statut) + '</td><td class="num"><b>' + F(c.total) + "</b>" + (c.prix_a_confirmer ? '<br><small style="color:var(--rouge)">+ prix à confirmer</small>' : "") + "</td></tr>";
+          return '<tr class="cl" data-cmd="' + c.id + '"><td><b>' + esc(c.numero) + '</b></td><td class="masq">' + D(c.created_at) + "</td><td>" + esc((c.client_prenom ? c.client_prenom + " " : "") + c.client_nom) + '<br><small style="color:var(--douce)">' + esc(c.client_tel) + '</small></td><td class="masq">' + esc(c.mode === "abidjan" ? c.commune : "Intérieur" + (c.ville ? " – " + c.ville : "")) + "</td><td>" + badge(c.statut) + '</td><td class="num"><b>' + F(c.total) + "</b>" + (c.prix_a_confirmer ? '<br><small style="color:var(--rouge)">+ prix à confirmer</small>' : "") + "</td></tr>";
         }).join("") + "</tbody></table>";
       $$("[data-cmd]", l).forEach(function (tr) { tr.addEventListener("click", function () { ficheCommande(+tr.getAttribute("data-cmd")); }); });
     });
@@ -213,7 +213,9 @@
       var manque = achats.some(function (a) { return a.cout_unitaire == null; });
       var wa = "https://wa.me/" + telWa(c.client_tel) + "?text=" + encodeURIComponent("Bonjour " + c.client_nom + ", c'est TEPECI au sujet de votre commande " + c.numero + ". ");
       ouvrir('<div class="tete"><h2>' + esc(c.numero) + '</h2>' + badge(c.statut) + '<button class="fermer" data-fermer aria-label="Fermer">×</button></div>' +
-        '<dl class="infos-client"><dt>Date</dt><dd>' + D(c.created_at) + '</dd><dt>Client</dt><dd><b>' + esc(c.client_nom) + '</b></dd><dt>Téléphone</dt><dd>' + esc(c.client_tel) + '</dd>' +
+        '<dl class="infos-client"><dt>Date</dt><dd>' + D(c.created_at) + '</dd><dt>Client</dt><dd><b>' + esc((c.client_prenom ? c.client_prenom + " " : "") + c.client_nom) + '</b></dd><dt>Téléphone</dt><dd>' + esc(c.client_tel) + '</dd>' +
+        (c.client_email ? '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.client_email) + '">' + esc(c.client_email) + "</a></dd>" : "") +
+        ((c.offres_whatsapp || c.offres_email) ? "<dt>Offres</dt><dd>Accepte les offres " + [c.offres_whatsapp ? "WhatsApp" : "", c.offres_email ? "e-mail" : ""].filter(Boolean).join(" et ") + "</dd>" : "") +
         '<dt>Livraison</dt><dd>' + (c.mode === "abidjan" ? "Abidjan – " + esc(c.commune) : "Intérieur du pays") + (c.ville ? " · " + esc(c.ville) : "") + "</dd>" + (c.repere ? "<dt>Repère</dt><dd>" + esc(c.repere) + "</dd>" : "") + "</dl>" +
         '<div class="actions"><a class="btn vert petit" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn gris petit" href="tel:' + esc(c.client_tel.replace(/\s/g, "")) + '">Appeler</a></div>' +
         '<h3>Articles</h3><table class="lignes-cmd"><tbody>' + (c.articles || []).map(function (a) { return "<tr><td>" + a.qte + " ×</td><td>" + esc(a.nom) + '</td><td style="text-align:right">' + (a.prix != null ? F(a.prix * a.qte) : '<i style="color:var(--rouge)">prix à confirmer</i>') + "</td></tr>"; }).join("") +
@@ -451,7 +453,7 @@
       var s = ($("#q-cli").value || "").toLowerCase();
       var rows = tous.filter(function (c) { return !s || (c.nom + " " + c.telephone).toLowerCase().indexOf(s) >= 0; });
       $("#l-cli").innerHTML = rows.length ? '<table class="t"><thead><tr><th>Client</th><th class="masq">Lieu</th><th class="num">Commandes</th><th class="num masq">Acheté</th><th class="masq">Dernière</th><th></th></tr></thead><tbody>' + rows.map(function (c) {
-        return "<tr><td><b>" + esc(c.nom) + '</b><br><small style="color:var(--douce)">' + esc(c.telephone) + '</small></td><td class="masq">' + esc(c.lieu || "") + '</td><td class="num">' + c.nb_commandes + '</td><td class="num masq">' + F(c.total_achete) + '</td><td class="masq">' + D(c.derniere) + '</td><td class="num"><a class="btn vert petit" target="_blank" rel="noopener" href="https://wa.me/' + telWa(c.telephone) + "?text=" + encodeURIComponent("Bonjour " + c.nom + ", c'est TEPECI ! ") + '">WhatsApp</a></td></tr>';
+        return "<tr><td><b>" + esc(c.nom) + '</b><br><small style="color:var(--douce)">' + esc(c.telephone) + (c.email ? " · " + esc(c.email) : "") + (c.offres_whatsapp ? ' · <span style="color:var(--vert)">offres WhatsApp ✓</span>' : "") + '</small></td><td class="masq">' + esc(c.lieu || "") + '</td><td class="num">' + c.nb_commandes + '</td><td class="num masq">' + F(c.total_achete) + '</td><td class="masq">' + D(c.derniere) + '</td><td class="num"><a class="btn vert petit" target="_blank" rel="noopener" href="https://wa.me/' + telWa(c.telephone) + "?text=" + encodeURIComponent("Bonjour " + c.nom + ", c'est TEPECI ! ") + '">WhatsApp</a></td></tr>';
       }).join("") + "</tbody></table>" : '<div class="vide">Pas encore de client. Ils apparaîtront ici dès la première commande.</div>';
     }
     sb.from("clients").select("*").order("derniere", { ascending: false }).then(function (r) { if (r.error) return erreur(r.error); tous = r.data; dessiner(); });
