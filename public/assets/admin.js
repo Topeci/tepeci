@@ -13,14 +13,14 @@
   function toast(t, err) { var el = $("#toast"); el.textContent = t; el.className = "toast on" + (err ? " err" : ""); clearTimeout(el._t); el._t = setTimeout(function () { el.className = "toast"; }, 3200); }
   function erreur(e) { console.error(e); toast("Erreur : " + (e && (e.message || e.error_description) || e), true); }
 
-  var CATS = { tablettes: "Tablettes", "jeux-video": "Jeux vidéo", jouets: "Jouets", culture: "Jouets culturels", "mardi-gras": "Mardi Gras", accessoires: "Montres et accessoires" };
+  var CATS = { tablettes: "Tablettes", "jeux-video": "Jeux vidéo", jouets: "Jouets", culture: "Jouets culturels", "mardi-gras": "Mardi Gras", accessoires: "High-tech et accessoires" };
   var TAGS = {
     tablettes: ["Enfant", "Ado & adulte", "7 pouces", "8 pouces et +", "5G"],
     "jeux-video": ["Consoles", "Consoles rétro", "CD de jeux", "Manettes", "Accessoires", "PlayStation", "Nintendo", "Xbox", "Réalité virtuelle"],
-    jouets: ["Jeux et consoles", "Appareils photo", "Drones", "Plein air", "6-9 ans", "10 ans et +"],
+    jouets: ["Jeux et consoles", "Appareils photo", "Drones", "Plein air", "Loisirs créatifs", "6-9 ans", "10 ans et +"],
     culture: ["Dès 3 ans"],
     "mardi-gras": ["Métiers", "Robes", "Super-héros", "Garçon", "Fille"],
-    accessoires: []
+    accessoires: ["Montres", "TV", "Audio", "Charge", "Gadgets"]
   };
   var STATUTS = [["nouvelle", "Nouvelle"], ["confirmee", "Confirmée"], ["en_livraison", "En livraison"], ["livree", "Livrée"], ["en_attente", "En attente"], ["annulee", "Annulée"]];
   function stLabel(s) { var x = STATUTS.filter(function (a) { return a[0] === s; })[0]; return x ? x[1] : s; }

@@ -260,7 +260,7 @@ function TEPECI_demarrer() {
     var fp = prod(new URLSearchParams(location.search).get("id"));
     if (!fp) { fz.innerHTML = '<p class="vide-liste">Produit introuvable. <a href="index.html" style="color:var(--bleu)">Retour à l\'accueil</a></p>'; }
     else {
-      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
+      var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "High-tech et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
       document.title = fp.nom + " – TEPECI";
       var ph = fp.photos || [fp.photo];
       var pts = (fp.spec || "").split(" · ").filter(Boolean);
