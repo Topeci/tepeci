@@ -16,8 +16,8 @@
   var CATS = { tablettes: "Tablettes", "jeux-video": "Jeux vidéo", jouets: "Jouets", culture: "Jouets culturels", "mardi-gras": "Mardi Gras", accessoires: "Montres et accessoires" };
   var TAGS = {
     tablettes: ["Enfant", "Ado & adulte", "7 pouces", "8 pouces et +", "5G"],
-    "jeux-video": ["Consoles", "Nintendo", "PlayStation", "Réalité virtuelle", "Accessoires"],
-    jouets: ["Jeux et consoles", "6-9 ans", "10 ans et +"],
+    "jeux-video": ["Consoles", "Consoles rétro", "CD de jeux", "Manettes", "Accessoires", "PlayStation", "Nintendo", "Xbox", "Réalité virtuelle"],
+    jouets: ["Jeux et consoles", "Appareils photo", "Drones", "Plein air", "6-9 ans", "10 ans et +"],
     culture: ["Dès 3 ans"],
     "mardi-gras": ["Métiers", "Robes", "Super-héros", "Garçon", "Fille"],
     accessoires: []
@@ -289,16 +289,31 @@
   // ---------- Produits ----------
   var filtreProd = "tous";
   function vProduits() {
-    vue('<div class="titre-vue"><h1>Produits</h1><button class="btn" id="b-nv-prod">+ Ajouter un produit</button></div>' +
+    vue('<div class="titre-vue"><h1>Produits</h1>' + (moi.role === "proprietaire" ? '<button class="btn gris" id="b-import">⟳ Mettre à jour depuis EAS</button>' : "") + '<button class="btn" id="b-nv-prod">+ Ajouter un produit</button></div><p id="info-import" style="color:var(--douce);font-size:13px;margin:-8px 0 12px"></p>' +
       '<div class="chips" id="f-prod">' + [["tous", "Tous"]].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k]]; })).concat([["masques", "Masqués"]]).map(function (s) { return '<button class="chip' + (filtreProd === s[0] ? " on" : "") + '" data-f="' + s[0] + '">' + s[1] + "</button>"; }).join("") + "</div>" +
       '<div class="outils"><input type="search" id="q-prod" placeholder="Rechercher un produit ou une marque"></div><div id="l-prod">Chargement…</div>');
     $("#f-prod").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (!b) return; filtreProd = b.getAttribute("data-f"); vProduits(); });
     $("#q-prod").addEventListener("input", function () { clearTimeout(this._t); this._t = setTimeout(chargerProd, 200); });
     $("#b-nv-prod").addEventListener("click", function () { ficheProduit(null); });
+    if ($("#b-import")) {
+      sb.from("imports").select("*").order("created_at", { ascending: false }).limit(1).then(function (r) {
+        var d = r.data && r.data[0]; if (d && $("#info-import")) $("#info-import").textContent = "Dernière mise à jour EAS : " + D(d.created_at) + " – " + d.total + " articles (son prix + ta marge : +2 000 F sous 10 000 F, +5 000 F jusqu'à 99 999 F, +30 000 F au-delà).";
+      });
+      $("#b-import").addEventListener("click", function () {
+        if (!confirm("Mettre à jour tous les articles de ton ami (boutique EAS) : nouveaux articles, prix, photos ? Ça prend environ 30 secondes.")) return;
+        var b = this; b.disabled = true; b.textContent = "Mise à jour en cours…";
+        sb.rpc("importer_eas").then(function (r) {
+          b.disabled = false; b.textContent = "⟳ Mettre à jour depuis EAS";
+          if (r.error) return erreur(r.error);
+          toast(r.data.ajoutes + " ajouté(s), " + r.data.mis_a_jour + " mis à jour, " + r.data.masques + " masqué(s)");
+          vProduits();
+        });
+      });
+    }
     chargerProd();
   }
   function chargerProd() {
-    var q = sb.from("produits").select("id,cat,marque,nom,prix,photo,actif,nouveau").order("cat").order("ordre");
+    var q = sb.from("produits").select("id,cat,marque,nom,prix,photo,actif,nouveau,source").order("cat").order("ordre");
     if (filtreProd === "masques") q = q.eq("actif", false); else if (filtreProd !== "tous") q = q.eq("cat", filtreProd);
     Promise.all([q, moi.chiffres ? sb.from("produits_couts").select("*") : Promise.resolve({ data: [] })]).then(function (r) {
       if (r[0].error) return erreur(r[0].error);
@@ -310,7 +325,7 @@
       l.innerHTML = '<p style="color:var(--douce);font-size:13px;margin:0 0 8px">' + rows.length + ' produit(s) · clique sur une ligne pour modifier</p><table class="t"><thead><tr><th></th><th>Produit</th><th class="masq">Catégorie</th><th class="num">Prix</th>' + (moi.chiffres ? '<th class="num masq">Achat</th><th class="num masq">Marge</th>' : "") + "</tr></thead><tbody>" +
         rows.map(function (p) {
           var c = couts[p.id] || {}, m = p.prix != null && c.prix_achat != null ? p.prix - c.prix_achat : null;
-          return '<tr class="cl" data-p="' + esc(p.id) + '"><td><img src="' + esc(im(p.photo)) + '" alt="" loading="lazy"></td><td><b>' + esc(p.nom) + '</b><br><small style="color:var(--douce)">' + esc(p.marque) + "</small>" + (p.actif ? "" : ' <span class="tag-off">masqué</span>') + '</td><td class="masq">' + esc(CATS[p.cat] || p.cat) + '</td><td class="num">' + (p.prix != null ? F(p.prix) : '<small style="color:var(--douce)">sur demande</small>') + "</td>" +
+          return '<tr class="cl" data-p="' + esc(p.id) + '"><td><img src="' + esc(im(p.photo)) + '" alt="" loading="lazy"></td><td><b>' + esc(p.nom) + '</b><br><small style="color:var(--douce)">' + esc(p.marque) + "</small>" + (p.actif ? "" : ' <span class="tag-off">masqué</span>') + (p.source === "eas" ? ' <small style="color:var(--bleu);font-weight:700">EAS</small>' : "") + '</td><td class="masq">' + esc(CATS[p.cat] || p.cat) + '</td><td class="num">' + (p.prix != null ? F(p.prix) : '<small style="color:var(--douce)">sur demande</small>') + "</td>" +
             (moi.chiffres ? '<td class="num masq">' + (c.prix_achat != null ? F(c.prix_achat) : "—") + '</td><td class="num masq" style="color:var(--vert);font-weight:700">' + (m != null ? F(m) : "—") + "</td>" : "") + "</tr>";
         }).join("") + "</tbody></table>";
       $$("[data-p]", l).forEach(function (tr) { tr.addEventListener("click", function () { ficheProduit(tr.getAttribute("data-p")); }); });
@@ -338,6 +353,7 @@
         '<div class="large"><b style="font-size:13px">Filtres</b><div id="p-tags" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"></div></div>' +
         '<label class="case"><input type="checkbox" id="p-nouveau"' + (p.nouveau ? " checked" : "") + '> Badge « Nouveau »</label>' +
         '<label class="case"><input type="checkbox" id="p-actif"' + (p.actif ? " checked" : "") + "> Visible sur le site</label>" +
+        (p.source === "eas" ? '<label class="case large"><input type="checkbox" id="p-bloque"' + (p.import_bloque ? " checked" : "") + '> Garder mes modifications (la mise à jour EAS ne touchera plus ce produit, sauf le prix d\'achat)</label>' : "") +
         (moi.chiffres ? '<div class="sec">Achat (visible uniquement dans l\'admin)</div><label>Prix d\'achat (F)<input id="p-achat" type="number" min="0" value="' + (c.prix_achat == null ? "" : c.prix_achat) + '"></label>' +
           '<label>Fournisseur<select id="p-fourn"><option value="">—</option>' + cache.fournisseurs.map(function (f) { return '<option value="' + f.id + '"' + (f.id === c.fournisseur_id ? " selected" : "") + ">" + esc(f.nom) + "</option>"; }).join("") + "</select></label>" +
           '<p class="large" id="p-marge" style="margin:0;font-weight:700;color:var(--vert)"></p>' : "") +
@@ -396,6 +412,7 @@
           nouveau: $("#p-nouveau").checked, actif: $("#p-actif").checked,
           photos: photos, photo: photos[0] || ""
         };
+        if ($("#p-bloque")) data.import_bloque = $("#p-bloque").checked;
         var b = this; b.disabled = true;
         var pid = id;
         var save;

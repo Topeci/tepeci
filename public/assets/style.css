@@ -362,3 +362,5 @@ button.ajout:hover{background:var(--bleu2)}
 .foot .fbtn{background:var(--bleu);color:#fff}.foot .fbtn:hover{background:var(--bleu2)}
 .fbas{background:var(--bleu);color:#fff}
 .re i{border-color:#FFD98A}
+
+.nom{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
