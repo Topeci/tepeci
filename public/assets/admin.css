@@ -122,3 +122,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   .achat{grid-template-columns:1fr 1fr}
   .panneau{padding:18px 16px 120px}.pied-form{padding:12px 16px}
 }
+
+/* vignettes commandes */
+.t td.vig-c{width:62px;position:relative}
+.t td.vig-c img{width:50px;height:50px}
+.t td.vig-c i{position:absolute;right:4px;top:4px;background:var(--orange);color:var(--encre);font-style:normal;font-weight:700;font-size:11px;border-radius:999px;padding:1px 6px}
+.lignes-cmd{table-layout:fixed}
+.lignes-cmd td{word-break:break-word}
+.lignes-cmd td.vig-l{width:58px}.lignes-cmd td.vig-l img{width:48px;height:48px;object-fit:contain;border:1px solid var(--ligne);border-radius:8px;background:#fff;display:block}
+.lignes-cmd td:last-child{width:110px}
+.ach-nom{display:flex;gap:8px;align-items:center}.ach-nom img{width:40px;height:40px;object-fit:contain;border:1px solid var(--ligne);border-radius:8px;background:#fff;flex:none}
+.panneau{overflow-x:hidden}
+@media(max-width:900px){.achat .ach-nom{grid-column:1/-1}.lignes-cmd td:last-child{width:90px}.infos-client{grid-template-columns:90px 1fr}.infos-client dd{word-break:break-word}}
+@media(max-width:900px){.moi a.btn-l{display:none}.t th,.t td{padding:9px 6px}.t td.vig-c{width:52px}.t td.vig-c img{width:42px;height:42px}.t b{white-space:nowrap}.t td{font-size:14px}}

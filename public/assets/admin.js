@@ -27,7 +27,9 @@
   function badge(s) { return '<span class="st st-' + s + '">' + stLabel(s) + "</span>"; }
 
   var moi = null; // { email, role, voit_chiffres }
-  var cache = { fournisseurs: [] };
+  var cache = { fournisseurs: [], photos: {} };
+  function photoDe(id) { return cache.photos[id] || ""; }
+  function chargerPhotos() { return sb.from("produits").select("id,photo").then(function (r) { (r.data || []).forEach(function (p) { cache.photos[p.id] = p.photo; }); }); }
 
   // ---------- Connexion ----------
   var modeCreation = false;
@@ -96,7 +98,7 @@
         $$("[data-chiffres]").forEach(function (x) { x.hidden = !moi.chiffres; });
         $$("[data-proprio]").forEach(function (x) { x.hidden = moi.role !== "proprietaire"; });
         montrer("app");
-        sb.from("fournisseurs").select("*").order("nom").then(function (f) { cache.fournisseurs = f.data || []; route(); });
+        Promise.all([sb.from("fournisseurs").select("*").order("nom"), chargerPhotos()]).then(function (r) { cache.fournisseurs = r[0].data || []; route(); });
         compterNouvelles();
       });
     });
@@ -198,9 +200,10 @@
       if (r.error) return erreur(r.error);
       var l = $("#l-cmd"); if (!l) return;
       if (!r.data.length) { l.innerHTML = '<div class="vide">Aucune commande ici.</div>'; return; }
-      l.innerHTML = '<table class="t"><thead><tr><th>N°</th><th class="masq">Date</th><th>Client</th><th class="masq">Livraison</th><th>Statut</th><th class="num">Total</th></tr></thead><tbody>' +
+      l.innerHTML = '<table class="t"><thead><tr><th></th><th>N°</th><th class="masq">Date</th><th>Client</th><th class="masq">Livraison</th><th>Statut</th><th class="num">Total</th></tr></thead><tbody>' +
         r.data.map(function (c) {
-          return '<tr class="cl" data-cmd="' + c.id + '"><td><b>' + esc(c.numero) + '</b></td><td class="masq">' + D(c.created_at) + "</td><td>" + esc((c.client_prenom ? c.client_prenom + " " : "") + c.client_nom) + '<br><small style="color:var(--douce)">' + esc(c.client_tel) + '</small></td><td class="masq">' + esc(c.mode === "abidjan" ? c.commune : "Intérieur" + (c.ville ? " – " + c.ville : "")) + "</td><td>" + badge(c.statut) + '</td><td class="num"><b>' + F(c.total) + "</b>" + (c.prix_a_confirmer ? '<br><small style="color:var(--rouge)">+ prix à confirmer</small>' : "") + "</td></tr>";
+          var arts = c.articles || [], a0 = arts[0] || {}, nbA = arts.reduce(function (s, x) { return s + (x.qte || 1); }, 0);
+          return '<tr class="cl" data-cmd="' + c.id + '"><td class="vig-c"><img src="' + esc(im(a0.photo || photoDe(a0.id))) + '" alt="" loading="lazy">' + (nbA > 1 ? '<i>' + nbA + "</i>" : "") + '</td><td><b>' + esc(c.numero) + '</b></td><td class="masq">' + D(c.created_at) + "</td><td>" + esc((c.client_prenom ? c.client_prenom + " " : "") + c.client_nom) + '<br><small style="color:var(--douce)">' + esc(c.client_tel) + '</small></td><td class="masq">' + esc(c.mode === "abidjan" ? c.commune : "Intérieur" + (c.ville ? " – " + c.ville : "")) + "</td><td>" + badge(c.statut) + '</td><td class="num"><b>' + F(c.total) + "</b>" + (c.prix_a_confirmer ? '<br><small style="color:var(--rouge)">+ prix à confirmer</small>' : "") + "</td></tr>";
         }).join("") + "</tbody></table>";
       $$("[data-cmd]", l).forEach(function (tr) { tr.addEventListener("click", function () { ficheCommande(+tr.getAttribute("data-cmd")); }); });
     });
@@ -218,14 +221,14 @@
         ((c.offres_whatsapp || c.offres_email) ? "<dt>Offres</dt><dd>Accepte les offres " + [c.offres_whatsapp ? "WhatsApp" : "", c.offres_email ? "e-mail" : ""].filter(Boolean).join(" et ") + "</dd>" : "") +
         '<dt>Livraison</dt><dd>' + (c.mode === "abidjan" ? "Abidjan – " + esc(c.commune) : "Intérieur du pays") + (c.ville ? " · " + esc(c.ville) : "") + "</dd>" + (c.repere ? "<dt>Repère</dt><dd>" + esc(c.repere) + "</dd>" : "") + "</dl>" +
         '<div class="actions"><a class="btn vert petit" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn gris petit" href="tel:' + esc(c.client_tel.replace(/\s/g, "")) + '">Appeler</a></div>' +
-        '<h3>Articles</h3><table class="lignes-cmd"><tbody>' + (c.articles || []).map(function (a) { return "<tr><td>" + a.qte + " ×</td><td>" + esc(a.nom) + '</td><td style="text-align:right">' + (a.prix != null ? F(a.prix * a.qte) : '<i style="color:var(--rouge)">prix à confirmer</i>') + "</td></tr>"; }).join("") +
+        '<h3>Articles</h3><table class="lignes-cmd"><tbody>' + (c.articles || []).map(function (a) { return '<tr><td class="vig-l"><img src="' + esc(im(a.photo || photoDe(a.id))) + '" alt=""></td><td><b>' + a.qte + " ×</b> " + esc(a.nom) + '</td><td style="text-align:right;white-space:nowrap">' + (a.prix != null ? F(a.prix * a.qte) : '<i style="color:var(--rouge)">prix à confirmer</i>') + "</td></tr>"; }).join("") +
         '<tr><td></td><td>Livraison</td><td style="text-align:right">' + F(c.livraison) + '</td></tr><tr><td></td><td><b>Total à encaisser</b></td><td style="text-align:right"><b>' + F(c.total) + "</b></td></tr></tbody></table>" +
         (c.prix_a_confirmer ? '<label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;margin:8px 0">Montant des articles après confirmation (F)<input type="number" id="c-st" value="' + c.sous_total + '" style="width:140px"></label>' : "") +
         '<h3 style="margin-top:18px">Statut</h3><div class="statuts" id="c-statuts">' + STATUTS.map(function (s) { return '<button type="button" data-s="' + s[0] + '"' + (c.statut === s[0] ? ' class="on"' : "") + ">" + s[1] + "</button>"; }).join("") + "</div>" +
         '<label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;margin-top:16px">Note interne<textarea id="c-note" rows="2" placeholder="Ex. : livrer après 17 h, client rappelé…">' + esc(c.note || "") + "</textarea></label>" +
         (moi.chiffres ? '<h3 style="margin-top:20px">Achat chez le fournisseur</h3><p style="font-size:13px;color:var(--douce);margin:4px 0 6px">Ce que tu paies pour cette commande. Coche « payé » quand tu as réglé le fournisseur.</p><div id="c-achats">' +
           achats.map(function (a) {
-            return '<div class="achat" data-a="' + a.id + '"><span>' + a.qte + " × " + esc(a.designation) + '</span><input type="number" min="0" placeholder="Prix d\'achat unitaire" value="' + (a.cout_unitaire == null ? "" : a.cout_unitaire) + '" data-k="cout_unitaire"><select data-k="fournisseur_id"><option value="">Fournisseur…</option>' +
+            return '<div class="achat" data-a="' + a.id + '"><span class="ach-nom"><img src="' + esc(im(photoDe(a.produit_id))) + '" alt="">' + a.qte + " × " + esc(a.designation) + '</span><input type="number" min="0" placeholder="Prix d\'achat unitaire" value="' + (a.cout_unitaire == null ? "" : a.cout_unitaire) + '" data-k="cout_unitaire"><select data-k="fournisseur_id"><option value="">Fournisseur…</option>' +
               cache.fournisseurs.map(function (f) { return '<option value="' + f.id + '"' + (f.id === a.fournisseur_id ? " selected" : "") + ">" + esc(f.nom) + "</option>"; }).join("") +
               '</select><label style="display:flex;gap:4px;align-items:center;font-size:13px;font-weight:700"><input type="checkbox" data-k="paye"' + (a.paye ? " checked" : "") + "> payé</label></div>";
           }).join("") + "</div>" +
