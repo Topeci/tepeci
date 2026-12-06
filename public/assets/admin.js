@@ -1,4 +1,4 @@
-/* Admin TEPECI – commandes, produits, clients, fournisseurs, équipe */
+/* Admin Ivoire Jouet – commandes, produits, clients, fournisseurs, équipe */
 (function () {
   "use strict";
   var CFG = window.TEPECI.supabase;
@@ -185,7 +185,7 @@
   function vCommandes() {
     vue('<div class="titre-vue"><h1>Commandes</h1><button class="btn" id="b-nv-cmd">+ Commande manuelle</button></div>' +
       '<div class="chips" id="f-cmd">' + [["actives", "À traiter"], ["tout", "Toutes"]].concat(STATUTS).map(function (s) { return '<button class="chip' + (filtreCmd === s[0] ? " on" : "") + '" data-f="' + s[0] + '">' + s[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="outils"><input type="search" id="q-cmd" placeholder="Rechercher un nom, un numéro de téléphone ou TEP-…"></div><div id="l-cmd">Chargement…</div>');
+      '<div class="outils"><input type="search" id="q-cmd" placeholder="Rechercher un nom, un numéro de téléphone ou IJ-…"></div><div id="l-cmd">Chargement…</div>');
     $("#f-cmd").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (!b) return; filtreCmd = b.getAttribute("data-f"); vCommandes(); });
     $("#q-cmd").addEventListener("input", function () { clearTimeout(this._t); this._t = setTimeout(chargerCmd, 250); });
     $("#b-nv-cmd").addEventListener("click", nouvelleCommande);
@@ -214,7 +214,7 @@
       var c = r[0].data, achats = r[1].data || [];
       var coutTotal = achats.reduce(function (s, a) { return s + (a.cout_unitaire || 0) * a.qte; }, 0);
       var manque = achats.some(function (a) { return a.cout_unitaire == null; });
-      var wa = "https://wa.me/" + telWa(c.client_tel) + "?text=" + encodeURIComponent("Bonjour " + c.client_nom + ", c'est TEPECI au sujet de votre commande " + c.numero + ". ");
+      var wa = "https://wa.me/" + telWa(c.client_tel) + "?text=" + encodeURIComponent("Bonjour " + c.client_nom + ", c'est Ivoire Jouet au sujet de votre commande " + c.numero + ". ");
       ouvrir('<div class="tete"><h2>' + esc(c.numero) + '</h2>' + badge(c.statut) + '<button class="fermer" data-fermer aria-label="Fermer">×</button></div>' +
         '<dl class="infos-client"><dt>Date</dt><dd>' + D(c.created_at) + '</dd><dt>Client</dt><dd><b>' + esc((c.client_prenom ? c.client_prenom + " " : "") + c.client_nom) + '</b></dd><dt>Téléphone</dt><dd>' + esc(c.client_tel) + '</dd>' +
         (c.client_email ? '<dt>E-mail</dt><dd><a href="mailto:' + esc(c.client_email) + '">' + esc(c.client_email) + "</a></dd>" : "") +
@@ -362,7 +362,7 @@
         (moi.chiffres ? '<div class="sec">Achat (visible uniquement dans l\'admin)</div><label>Prix d\'achat (F)<input id="p-achat" type="number" min="0" value="' + (c.prix_achat == null ? "" : c.prix_achat) + '"></label>' +
           '<label>Fournisseur<select id="p-fourn"><option value="">—</option>' + cache.fournisseurs.map(function (f) { return '<option value="' + f.id + '"' + (f.id === c.fournisseur_id ? " selected" : "") + ">" + esc(f.nom) + "</option>"; }).join("") + "</select></label>" +
           '<p class="large" id="p-marge" style="margin:0;font-weight:700;color:var(--vert)"></p>' : "") +
-        '</div><datalist id="dl-marques">' + ["Luxury Touch", "boAt", "iDino", "VOCCA", "ATOUCH", "Fltbry", "Kidy", "OLA", "Discover", "SAIL Air", "Desto", "Smartbarry", "TEPECI", "TOPECI", "Nintendo", "PlayStation", "Meta", "Logitech"].map(function (m) { return '<option value="' + m + '">'; }).join("") + "</datalist>" +
+        '</div><datalist id="dl-marques">' + ["Luxury Touch", "boAt", "iDino", "VOCCA", "ATOUCH", "Fltbry", "Kidy", "OLA", "Discover", "SAIL Air", "Desto", "Smartbarry", "Ivoire Jouet", "TOPECI", "Nintendo", "PlayStation", "Meta", "Logitech"].map(function (m) { return '<option value="' + m + '">'; }).join("") + "</datalist>" +
         '<div class="pied-form">' + (id ? '<button class="btn rouge petit" id="p-suppr" style="margin-right:auto">Supprimer</button><a class="btn gris" href="produit.html?id=' + encodeURIComponent(id) + '" target="_blank">Voir</a>' : "") + '<button class="btn gris" data-fermer>Annuler</button><button class="btn" id="p-save">Enregistrer</button></div>');
 
       function tags() {
@@ -456,7 +456,7 @@
       var s = ($("#q-cli").value || "").toLowerCase();
       var rows = tous.filter(function (c) { return !s || (c.nom + " " + c.telephone).toLowerCase().indexOf(s) >= 0; });
       $("#l-cli").innerHTML = rows.length ? '<table class="t"><thead><tr><th>Client</th><th class="masq">Lieu</th><th class="num">Commandes</th><th class="num masq">Acheté</th><th class="masq">Dernière</th><th></th></tr></thead><tbody>' + rows.map(function (c) {
-        return "<tr><td><b>" + esc(c.nom) + '</b><br><small style="color:var(--douce)">' + esc(c.telephone) + (c.email ? " · " + esc(c.email) : "") + (c.offres_whatsapp ? ' · <span style="color:var(--vert)">offres WhatsApp ✓</span>' : "") + '</small></td><td class="masq">' + esc(c.lieu || "") + '</td><td class="num">' + c.nb_commandes + '</td><td class="num masq">' + F(c.total_achete) + '</td><td class="masq">' + D(c.derniere) + '</td><td class="num"><a class="btn vert petit" target="_blank" rel="noopener" href="https://wa.me/' + telWa(c.telephone) + "?text=" + encodeURIComponent("Bonjour " + c.nom + ", c'est TEPECI ! ") + '">WhatsApp</a></td></tr>';
+        return "<tr><td><b>" + esc(c.nom) + '</b><br><small style="color:var(--douce)">' + esc(c.telephone) + (c.email ? " · " + esc(c.email) : "") + (c.offres_whatsapp ? ' · <span style="color:var(--vert)">offres WhatsApp ✓</span>' : "") + '</small></td><td class="masq">' + esc(c.lieu || "") + '</td><td class="num">' + c.nb_commandes + '</td><td class="num masq">' + F(c.total_achete) + '</td><td class="masq">' + D(c.derniere) + '</td><td class="num"><a class="btn vert petit" target="_blank" rel="noopener" href="https://wa.me/' + telWa(c.telephone) + "?text=" + encodeURIComponent("Bonjour " + c.nom + ", c'est Ivoire Jouet ! ") + '">WhatsApp</a></td></tr>';
       }).join("") + "</tbody></table>" : '<div class="vide">Pas encore de client. Ils apparaîtront ici dès la première commande.</div>';
     }
     sb.from("clients").select("*").order("derniere", { ascending: false }).then(function (r) { if (r.error) return erreur(r.error); tous = r.data; dessiner(); });

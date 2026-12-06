@@ -1,5 +1,5 @@
 /*
-  CATALOGUE TEPECI — le seul fichier à modifier pour les produits et les tarifs.
+  CATALOGUE Ivoire Jouet — le seul fichier à modifier pour les produits et les tarifs.
   prix : nombre en FCFA (ex. 35000), ou null tant que le prix n'est pas fixé
   ancien : ancien prix barré (promo), sinon null
   cat : "tablettes" | "mardi-gras" | "jouets" | "accessoires"
@@ -49,20 +49,20 @@ window.TEPECI = {
     {id:"lt-k03", cat:"tablettes", marque:"Luxury Touch", nom:"Tablette enfant Luxury Touch K03", spec:"8 Go RAM · 512 Go · coque bleue · cadeaux offerts", prix:null, ancien:null, photo:"lt-k03", fit:"cover", nouveau:false, tags:["Enfant"]},
     {id:"boat-b716", cat:"tablettes", marque:"boAt", nom:"Tablette enfant boAt B716 Kuromi", spec:"8 Go RAM · 512 Go · double caméra · cadeaux offerts", prix:null, ancien:null, photo:"boat-b716", fit:"cover", nouveau:true, tags:["Enfant"]},
     {id:"boat-b714", cat:"tablettes", marque:"boAt", nom:"Tablette enfant boAt B714 Princesse", spec:"8 Go RAM · 512 Go · double caméra · cadeaux offerts", prix:null, ancien:null, photo:"boat-b714", fit:"cover", nouveau:false, tags:["Enfant"]},
-    {id:"coffret-valise", cat:"tablettes", marque:"TEPECI", nom:"Coffret tablette enfant avec valise et casque", spec:"Tablette, valise, casque audio et accessoires", prix:null, ancien:null, photo:"coffret-valise", fit:"cover", nouveau:false, tags:["Enfant"]},
+    {id:"coffret-valise", cat:"tablettes", marque:"Ivoire Jouet", nom:"Coffret tablette enfant avec valise et casque", spec:"Tablette, valise, casque audio et accessoires", prix:null, ancien:null, photo:"coffret-valise", fit:"cover", nouveau:false, tags:["Enfant"]},
     {id:"montre-c11", cat:"accessoires", marque:"Smartbarry", nom:"Montre connectée enfant Smartbarry C11 – bleue ou rose", spec:"Écran tactile 2,01\" · carte SIM : appels, appels vidéo, messages · localisation et bouton SOS pour les parents · caméra, réveil, calculatrice · batterie rechargeable", prix:null, ancien:null, photo:"montre-c11", fit:"contain", nouveau:true, tags:[]},
     {id:"montre-w008-pro", cat:"accessoires", marque:"Smartbarry", nom:"Montre connectée Smartbarry W008 Pro", spec:"Appels · messages · Bluetooth · santé et sport · écran tactile · appareil photo · musique · alarme · calculatrice", prix:10000, ancien:null, photo:"montre-w008", fit:"contain", nouveau:true, tags:[]},
     {id:"montre-w007", cat:"accessoires", marque:"Smartbarry", nom:"Montre connectée Smartbarry W007", spec:"Coloris noir, argent ou or", prix:null, ancien:null, photo:"montre-w007", fit:"cover", nouveau:true, tags:[]},
 
-    {id:"pilote-hotesse", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue pilote et hôtesse de l'air", prix:null, ancien:null, photo:"pilote", fit:"contain", nouveau:true, tags:["Métiers","Garçon","Fille"]},
-    {id:"hotesse-valise", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue hôtesse de l'air avec valise", prix:null, ancien:null, photo:"hotesse", fit:"cover", nouveau:true, tags:["Métiers","Fille"]},
-    {id:"gendarme", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue de gendarme", prix:null, ancien:null, photo:"gendarme", fit:"cover", nouveau:true, tags:["Métiers","Garçon"]},
-    {id:"docteur", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue de docteur avec accessoires", prix:null, ancien:null, photo:"docteur", fit:"contain", nouveau:false, tags:["Métiers","Garçon","Fille"]},
-    {id:"infirmiere", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue d'infirmière rose avec accessoires", prix:null, ancien:null, photo:"infirmiere", fit:"contain", nouveau:false, tags:["Métiers","Fille"]},
-    {id:"chantier", cat:"mardi-gras", marque:"TEPECI", nom:"Tenue ouvrier de chantier avec outils", prix:null, ancien:null, photo:"chantier", fit:"cover", nouveau:false, tags:["Métiers","Garçon"]},
-    {id:"robe-brodee", cat:"mardi-gras", marque:"TEPECI", nom:"Robe brodée avec sac", prix:null, ancien:null, photo:"robe", fit:"contain", nouveau:false, tags:["Robes","Fille"]},
-    {id:"batman-noir", cat:"mardi-gras", marque:"TEPECI", nom:"Costume Batman noir", prix:null, ancien:null, photo:"batman-noir", fit:"contain", nouveau:false, tags:["Super-héros","Garçon"]},
-    {id:"batman-gris", cat:"mardi-gras", marque:"TEPECI", nom:"Costume Batman gris", prix:null, ancien:null, photo:"batman-gris", fit:"contain", nouveau:false, tags:["Super-héros","Garçon"]},
+    {id:"pilote-hotesse", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Tenue pilote et hôtesse de l'air", prix:null, ancien:null, photo:"pilote", fit:"contain", nouveau:true, tags:["Métiers","Garçon","Fille"]},
+    {id:"hotesse-valise", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Tenue hôtesse de l'air avec valise", prix:null, ancien:null, photo:"hotesse", fit:"cover", nouveau:true, tags:["Métiers","Fille"]},
+    {id:"gendarme", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Tenue de gendarme", prix:null, ancien:null, photo:"gendarme", fit:"cover", nouveau:true, tags:["Métiers","Garçon"]},
+    {id:"docteur", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Tenue de docteur avec accessoires", prix:null, ancien:null, photo:"docteur", fit:"contain", nouveau:false, tags:["Métiers","Garçon","Fille"]},
+    {id:"infirmiere", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Tenue d'infirmière rose avec accessoires", prix:null, ancien:null, photo:"infirmiere", fit:"contain", nouveau:false, tags:["Métiers","Fille"]},
+    {id:"chantier", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Tenue ouvrier de chantier avec outils", prix:null, ancien:null, photo:"chantier", fit:"cover", nouveau:false, tags:["Métiers","Garçon"]},
+    {id:"robe-brodee", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Robe brodée avec sac", prix:null, ancien:null, photo:"robe", fit:"contain", nouveau:false, tags:["Robes","Fille"]},
+    {id:"batman-noir", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Costume Batman noir", prix:null, ancien:null, photo:"batman-noir", fit:"contain", nouveau:false, tags:["Super-héros","Garçon"]},
+    {id:"batman-gris", cat:"mardi-gras", marque:"Ivoire Jouet", nom:"Costume Batman gris", prix:null, ancien:null, photo:"batman-gris", fit:"contain", nouveau:false, tags:["Super-héros","Garçon"]},
 
     {id:"coffret-gt67", cat:"jouets", marque:"GT-67", nom:"Coffret cadeau 4-en-1 GT-67 Minions", spec:"Montre numérique · écouteurs sans fil · mini console de jeu SUP · étui en silicone Minions", prix:10000, ancien:null, photo:"coffret-gt67-blanc", photos:["coffret-gt67-blanc","coffret-gt67"], fit:"cover", nouveau:true, tags:["Jeux et consoles"]},
     {id:"sup-retro", cat:"jouets", marque:"SUP", nom:"Console de jeux rétro SUP – branchement télé", prix:null, ancien:null, photo:"sup", fit:"cover", nouveau:true, tags:["Jeux et consoles","6-9 ans","10 ans et +"]},

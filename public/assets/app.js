@@ -183,7 +183,7 @@ function TEPECI_demarrer() {
         articles: p.map(function (l) { return { id: l.id, q: l.q }; }) };
       function mail(num) {
         if (!T.emailCommandes) return Promise.resolve();
-        var corps = { _subject: "Nouvelle commande TEPECI " + (num || "") + " – " + d.prenom + " " + d.nom, _template: "table", _captcha: "false",
+        var corps = { _subject: "Nouvelle commande Ivoire Jouet " + (num || "") + " – " + d.prenom + " " + d.nom, _template: "table", _captcha: "false",
           "Commande": num || "(non enregistrée dans l'admin)", "Nom": d.nom, "Prénom": d.prenom, "Téléphone": d.tel, "E-mail": d.email || "-",
           "Livraison": fr.txt + " – " + F(fr.m), "Ville / quartier": d.ville, "Repère": d.repere || "-",
           "Articles": lignes.join(" | "), "Total à payer": total,
@@ -191,9 +191,9 @@ function TEPECI_demarrer() {
           "Admin": location.origin + "/admin" };
         if (d.email) {
           corps.email = d.email;
-          corps._autoresponse = "Bonjour " + d.prenom + ",\n\nMerci pour votre commande " + (num || "") + " chez TEPECI !\n\n" + lignes.join("\n") +
+          corps._autoresponse = "Bonjour " + d.prenom + ",\n\nMerci pour votre commande " + (num || "") + " chez Ivoire Jouet !\n\n" + lignes.join("\n") +
             "\nLivraison : " + fr.txt + " – " + F(fr.m) + "\nTotal à payer à la livraison : " + total +
-            "\n\nNotre équipe vous appelle très vite pour confirmer et organiser la livraison.\nUne question ? WhatsApp : 07 08 43 27 74\n\nL'équipe TEPECI";
+            "\n\nNotre équipe vous appelle très vite pour confirmer et organiser la livraison.\nUne question ? WhatsApp : 07 08 43 27 74\n\nL'équipe Ivoire Jouet";
         }
         return fetch("https://formsubmit.co/ajax/" + T.emailCommandes, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) }).catch(function () {});
       }
@@ -224,7 +224,7 @@ function TEPECI_demarrer() {
   var nl = $("#bons-plans");
   if (nl) nl.addEventListener("submit", function (e) {
     e.preventDefault(); var n = nl.querySelector("input").value.trim();
-    window.open(wa("Bonjour TEPECI, je veux recevoir vos bons plans sur WhatsApp. Mon numéro : " + n), "_blank", "noopener");
+    window.open(wa("Bonjour Ivoire Jouet, je veux recevoir vos bons plans sur WhatsApp. Mon numéro : " + n), "_blank", "noopener");
   });
 
   // ----- Awa, l'assistante (réponses toutes prêtes + relais WhatsApp)
@@ -245,19 +245,19 @@ function TEPECI_demarrer() {
     a2: function () { reco(["boat-b704","lt-e2","discover-ivery-80"], "De 7 à 12 ans, une tablette solide avec Play Store et jeux éducatifs :"); },
     a3: function () { reco(["lt-i17-pro-max","discover-ivery-80"], "Pour un ado, une grande tablette avec clavier, pratique pour l'école :"); },
     livraison: function () {
-      dire("Nous livrons <b>partout en Côte d'Ivoire</b> et vous payez <b>à la livraison</b>.<br>À Abidjan : de 1 000 à 3 000 FCFA selon la commune (Cocody 1 000, Yopougon 2 000…).<br>Intérieur du pays : envoi par car, 2 000 FCFA par article.<br><a href=\"livraison.html\">Voir tous les tarifs</a>", '<button data-r="menu">Autre question</button>' + WA("Bonjour TEPECI, j'ai une question sur la livraison."));
+      dire("Nous livrons <b>partout en Côte d'Ivoire</b> et vous payez <b>à la livraison</b>.<br>À Abidjan : de 1 000 à 3 000 FCFA selon la commune (Cocody 1 000, Yopougon 2 000…).<br>Intérieur du pays : envoi par car, 2 000 FCFA par article.<br><a href=\"livraison.html\">Voir tous les tarifs</a>", '<button data-r="menu">Autre question</button>' + WA("Bonjour Ivoire Jouet, j'ai une question sur la livraison."));
     },
-    sav: function () { dire("Un souci avec un produit ? Envoyez-nous une photo ou une courte vidéo du problème sur WhatsApp, avec l'article acheté : un conseiller vous dit quoi faire.", WA("Bonjour TEPECI, j'ai un souci avec un produit acheté chez vous : ") + '<button data-r="menu">Autre question</button>'); },
-    suivi: function () { dire("Après votre commande, on vous appelle pour fixer le jour de livraison. Pour savoir où en est votre colis, écrivez-nous avec votre nom :", WA("Bonjour TEPECI, je voudrais suivre ma commande. Mon nom : ") + '<button data-r="menu">Autre question</button>'); },
-    mg: function () { dire("Nous avons des tenues pilote, hôtesse, docteur, infirmière, gendarme, chantier, robes et super-héros. <a href=\"mardi-gras.html\">Voir les tenues</a>. Pour la taille, dites-nous l'âge de l'enfant sur WhatsApp.", WA("Bonjour TEPECI, je cherche une tenue de Mardi Gras pour un enfant de  ans.") + '<button data-r="menu">Autre question</button>'); }
+    sav: function () { dire("Un souci avec un produit ? Envoyez-nous une photo ou une courte vidéo du problème sur WhatsApp, avec l'article acheté : un conseiller vous dit quoi faire.", WA("Bonjour Ivoire Jouet, j'ai un souci avec un produit acheté chez vous : ") + '<button data-r="menu">Autre question</button>'); },
+    suivi: function () { dire("Après votre commande, on vous appelle pour fixer le jour de livraison. Pour savoir où en est votre colis, écrivez-nous avec votre nom :", WA("Bonjour Ivoire Jouet, je voudrais suivre ma commande. Mon nom : ") + '<button data-r="menu">Autre question</button>'); },
+    mg: function () { dire("Nous avons des tenues pilote, hôtesse, docteur, infirmière, gendarme, chantier, robes et super-héros. <a href=\"mardi-gras.html\">Voir les tenues</a>. Pour la taille, dites-nous l'âge de l'enfant sur WhatsApp.", WA("Bonjour Ivoire Jouet, je cherche une tenue de Mardi Gras pour un enfant de  ans.") + '<button data-r="menu">Autre question</button>'); }
   };
   function reco(ids, t) {
-    dire(t + "<br>" + ids.map(prod).filter(Boolean).map(function (p) { return "• " + lien(p); }).join("<br>"), '<a href="tablettes.html">Toutes les tablettes</a>' + WA("Bonjour TEPECI, j'aimerais un conseil pour choisir une tablette.") + '<button data-r="menu">Autre question</button>');
+    dire(t + "<br>" + ids.map(prod).filter(Boolean).map(function (p) { return "• " + lien(p); }).join("<br>"), '<a href="tablettes.html">Toutes les tablettes</a>' + WA("Bonjour Ivoire Jouet, j'aimerais un conseil pour choisir une tablette.") + '<button data-r="menu">Autre question</button>');
   }
   function ouvrir(sujet) {
     if (!awa) {
       awa = document.createElement("div"); awa.className = "awa"; awa.setAttribute("role", "dialog"); awa.setAttribute("aria-label", "Assistante Awa");
-      awa.innerHTML = '<header><span class="av">A</span><div><b>Awa · TEPECI</b><small>Assistante · un conseiller prend le relais sur WhatsApp</small></div><button type="button" aria-label="Fermer">×</button></header><div class="fil" aria-live="polite"></div><form><input placeholder="Écrivez votre question…" aria-label="Votre question"><button type="submit">Envoyer</button></form>';
+      awa.innerHTML = '<header><span class="av">A</span><div><b>Awa · Ivoire Jouet</b><small>Assistante · un conseiller prend le relais sur WhatsApp</small></div><button type="button" aria-label="Fermer">×</button></header><div class="fil" aria-live="polite"></div><form><input placeholder="Écrivez votre question…" aria-label="Votre question"><button type="submit">Envoyer</button></form>';
       document.body.appendChild(awa); fil = $(".fil", awa);
       $("header button", awa).addEventListener("click", function () { awa.hidden = true; });
       awa.addEventListener("click", function (e) {
@@ -271,9 +271,9 @@ function TEPECI_demarrer() {
         else if (/suivi|suivre|commande|colis|quand/.test(q)) R.suivi();
         else if (/mardi|tenue|déguis|deguis|carnaval|costume/.test(q)) R.mg();
         else if (/ans|âge|age|enfant|bébé|bebe|ado|tablette|choisir|conseil/.test(q)) R.age();
-        else dire("Je transmets votre question à un conseiller : il vous répond sur WhatsApp.", '<a class="g" href="' + wa("Bonjour TEPECI, " + t) + '" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button data-r="menu">Autre question</button>');
+        else dire("Je transmets votre question à un conseiller : il vous répond sur WhatsApp.", '<a class="g" href="' + wa("Bonjour Ivoire Jouet, " + t) + '" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button data-r="menu">Autre question</button>');
       });
-      dire("Bonjour 👋 Je suis Awa, l'assistante TEPECI. Je vous aide à choisir une tablette, et je réponds sur la livraison et le SAV.", MENU);
+      dire("Bonjour 👋 Je suis Awa, l'assistante Ivoire Jouet. Je vous aide à choisir une tablette, et je réponds sur la livraison et le SAV.", MENU);
     }
     awa.hidden = false;
     if (sujet && R[sujet]) { moi({age:"Quelle tablette pour mon enfant ?",livraison:"Livraison et paiement",sav:"Garantie / SAV",suivi:"Suivre ma commande"}[sujet] || ""); R[sujet](); }
@@ -293,7 +293,7 @@ function TEPECI_demarrer() {
     if (!fp) { fz.innerHTML = '<p class="vide-liste">Produit introuvable. <a href="index.html" style="color:var(--bleu)">Retour à l\'accueil</a></p>'; }
     else {
       var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
-      document.title = fp.nom + " – TEPECI";
+      document.title = fp.nom + " – Ivoire Jouet";
       var ph = fp.photos || [fp.photo];
       var pts = (fp.spec || "").split(" · ").filter(Boolean);
       var px = fp.prix ? '<b>' + (fp.prixDes ? '<small>dès </small>' : '') + F(fp.prix) + '</b>' : '<b class="vide">Prix sur demande</b>';
@@ -302,7 +302,7 @@ function TEPECI_demarrer() {
         (ph.length > 1 ? '<div class="vignettes">' + ph.map(function (x, i) { return '<button type="button" data-vg="' + i + '"' + (i ? '' : ' class="on"') + '><img src="' + im(x) + '" alt=""></button>'; }).join("") + '</div>' : '') + '</div>' +
         '<div class="infos"><div class="marque">' + esc(fp.marque) + '</div><h1>' + esc(fp.nom) + '</h1><div class="stock">● En stock</div><div class="prix">' + px + '</div>' +
         '<button type="button" class="ajout" data-ajout="' + fp.id + '">Ajouter au panier</button>' +
-        '<a class="wa-fiche" href="' + wa("Bonjour TEPECI, je suis intéressé(e) par : " + fp.nom + (fp.prix ? " (" + F(fp.prix) + ")" : "")) + '" target="_blank" rel="noopener">Commander ou poser une question sur WhatsApp</a>' +
+        '<a class="wa-fiche" href="' + wa("Bonjour Ivoire Jouet, je suis intéressé(e) par : " + fp.nom + (fp.prix ? " (" + F(fp.prix) + ")" : "")) + '" target="_blank" rel="noopener">Commander ou poser une question sur WhatsApp</a>' +
         (fp.desc ? '<p class="desc">' + esc(fp.desc) + '</p>' : '') + '<ul class="plus"><li>🚚 Livraison partout en Côte d\'Ivoire</li><li>💵 Paiement à la livraison</li><li>📞 Appel de confirmation avant livraison</li></ul></div></div>' +
         (pts.length ? '<section class="carac"><h2>Caractéristiques</h2><table>' + [["Marque", fp.marque], ["Catégorie", CATN[fp.cat]]].concat(pts.map(function (t) { var m = t.match(/^(Écran|Coloris|Couleurs|Batterie|Âge|Dimensions|Poids|Piles|Matière)\s*:?\s*(.*)$/i); return m && m[2] ? [m[1].charAt(0).toUpperCase() + m[1].slice(1), m[2]] : ["", t]; })).map(function (r) { return r[0] ? '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>' : '<tr><td colspan="2">✔ ' + esc(r[1]) + '</td></tr>'; }).join("") + '</table></section>' : '') +
         '<section class="bloc"><h2>Vous aimerez aussi</h2><div class="grid" style="margin-top:24px">' + T.produits.filter(function (x) { return x.cat === fp.cat && x.id !== fp.id && x.prix; }).slice(0, 4).map(carte).join("") + '</div></section>';
@@ -321,7 +321,7 @@ function TEPECI_demarrer() {
   majPastille();
 }
 
-// Chargement des produits depuis la base TEPECI (sinon : catalogue intégré)
+// Chargement des produits depuis la base Ivoire Jouet (sinon : catalogue intégré)
 (function () {
   var T = window.TEPECI, S = T && T.supabase, lance = false;
   function go() { if (lance) return; lance = true; TEPECI_demarrer(); }

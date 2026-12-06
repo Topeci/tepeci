@@ -353,7 +353,7 @@ button.ajout:hover{background:var(--bleu2)}
  .foot .wrap{grid-template-columns:1fr;padding-top:36px}.cat3>div{grid-template-columns:1fr 1fr}
 }
 
-/* harmonisation : un seul bleu (charte TEPECI #009FE3) */
+/* harmonisation : un seul bleu (charte Ivoire Jouet #009FE3) */
 .chat{background:var(--bleu)}.chat p{color:#fff}.chat h2{color:#fff}
 .chat .l button,.chat .l a{color:var(--bleu2)}
 .vid{background:var(--bleu)}.vid p{color:#fff}.vid .vb a,.vid .vb button{background:#fff;color:var(--bleu2)}
