@@ -1,6 +1,10 @@
 {
   "name": "tepeci-boutique",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "ivoirejouet.com", "custom_domain": true },
+    { "pattern": "www.ivoirejouet.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page",
