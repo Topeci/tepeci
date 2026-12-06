@@ -198,10 +198,12 @@ function TEPECI_demarrer() {
         return fetch("https://formsubmit.co/ajax/" + T.emailCommandes, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) }).catch(function () {});
       }
       function fin(num) {
-        $("#plein").hidden = true; $(".intro-panier") && ($(".intro-panier").hidden = true); $("#merci").hidden = false;
+        ecrire([]);
+        ["#commande", "#vide", ".intro-panier", "#panier .titre", "#panier .retour"].forEach(function (q) { var e = $(q); if (e) { e.hidden = true; e.style.display = "none"; } });
+        $("#merci").hidden = false;
         $("#merci [data-num]").textContent = num ? "Commande n° " + num : "";
         if (d.email) $("#merci [data-mailconf]").hidden = false;
-        ecrire([]); window.scrollTo(0, 0);
+        window.scrollTo(0, 0);
       }
       function echec(t) { bouton.disabled = false; bouton.textContent = "Valider la commande"; stop(t || "La commande n'a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp au 07 08 43 27 74."); }
       if (!S || !window.fetch) { mail(null); return fin(null); }

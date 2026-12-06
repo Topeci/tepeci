@@ -415,3 +415,5 @@ button.ajout:hover{background:var(--bleu2)}
 .icons .panier-ic svg{width:32px;height:32px}
 .icons .panier-ic .pastille{position:absolute;right:-12px;top:-10px;background:var(--orange);color:var(--encre);border:2px solid #fff}
 @media(max-width:760px){.panier-grid{grid-template-columns:1fr}.icons .panier-ic svg{width:28px;height:28px}.mdl{padding:26px 18px 20px}}
+
+[hidden]{display:none!important}
