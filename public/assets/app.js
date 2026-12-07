@@ -181,22 +181,8 @@ function TEPECI_demarrer() {
         commune: mode === "abidjan" ? $("#commune").value : null, cgv: true,
         offres_whatsapp: $("#opt-wa").checked, offres_email: $("#opt-mail").checked,
         articles: p.map(function (l) { return { id: l.id, q: l.q }; }) };
-      function mail(num) {
-        if (!T.emailCommandes) return Promise.resolve();
-        var corps = { _subject: "Nouvelle commande Ivoire Jouet " + (num || "") + " – " + d.prenom + " " + d.nom, _template: "table", _captcha: "false",
-          "Commande": num || "(non enregistrée dans l'admin)", "Nom": d.nom, "Prénom": d.prenom, "Téléphone": d.tel, "E-mail": d.email || "-",
-          "Livraison": fr.txt + " – " + F(fr.m), "Ville / quartier": d.ville, "Repère": d.repere || "-",
-          "Articles": lignes.join(" | "), "Total à payer": total,
-          "Offres WhatsApp": $("#opt-wa").checked ? "oui" : "non", "Offres e-mail": $("#opt-mail").checked ? "oui" : "non",
-          "Admin": location.origin + "/admin" };
-        if (d.email) {
-          corps.email = d.email;
-          corps._autoresponse = "Bonjour " + d.prenom + ",\n\nMerci pour votre commande " + (num || "") + " chez Ivoire Jouet !\n\n" + lignes.join("\n") +
-            "\nLivraison : " + fr.txt + " – " + F(fr.m) + "\nTotal à payer à la livraison : " + total +
-            "\n\nNotre équipe vous appelle très vite pour confirmer et organiser la livraison.\nUne question ? WhatsApp : 07 08 43 27 74\n\nL'équipe Ivoire Jouet";
-        }
-        return fetch("https://formsubmit.co/ajax/" + T.emailCommandes, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) }).catch(function () {});
-      }
+      // les mails (équipe + client) partent automatiquement du serveur (Supabase + Resend)
+      function mail() { return Promise.resolve(); }
       function fin(num) {
         ecrire([]);
         ["#commande", "#vide", ".intro-panier", "#panier .titre", "#panier .retour"].forEach(function (q) { var e = $(q); if (e) { e.hidden = true; e.style.display = "none"; } });
