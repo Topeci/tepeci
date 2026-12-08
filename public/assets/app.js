@@ -107,7 +107,7 @@ function TEPECI_demarrer() {
   function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function auHasard(n) {
     var parCat = {}, cats = [];
-    melange(T.produits.filter(function (p) { return p.prix && p.photo; })).forEach(function (p) { if (!parCat[p.cat]) { parCat[p.cat] = []; cats.push(p.cat); } parCat[p.cat].push(p); });
+    melange(T.produits.filter(function (p) { return p.prix && p.photo && p.cat !== "mardi-gras"; })).forEach(function (p) { if (!parCat[p.cat]) { parCat[p.cat] = []; cats.push(p.cat); } parCat[p.cat].push(p); });
     cats = melange(cats); var r = [], k = 0;
     while (r.length < n && cats.some(function (c) { return parCat[c].length; })) { var c = cats[k++ % cats.length]; if (parCat[c].length) r.push(parCat[c].shift()); }
     return r;
