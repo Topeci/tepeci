@@ -417,3 +417,18 @@ button.ajout:hover{background:var(--bleu2)}
 @media(max-width:760px){.panier-grid{grid-template-columns:1fr}.icons .panier-ic svg{width:28px;height:28px}.mdl{padding:26px 18px 20px}}
 
 [hidden]{display:none!important}
+
+/* diaporama des articles (accueil) */
+.vid .vv.diapo{background:#fff}
+.dia-piste{position:absolute;inset:0}
+.dia{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transition:opacity .7s ease;color:var(--marine);text-decoration:none;pointer-events:none}
+.dia.on{opacity:1;pointer-events:auto}
+.dia-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:28px 28px 0}
+.dia-img img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(.96);transition:transform 3.2s ease}
+.dia.on .dia-img img{transform:scale(1.04)}
+.dia-txt{display:flex;flex-direction:column;gap:2px;padding:14px 76px 22px 28px;background:linear-gradient(transparent,#fff 30%)}
+.dia-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--bleu)}
+.dia-txt b{font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dia-txt em{font-style:normal;font-weight:800;color:#E8961A;font-size:18px}
+@media(max-width:700px){.vid .vv.diapo{height:320px}.dia-img{padding:18px 18px 0}.dia-txt b{font-size:15px}}
+.voir-multi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}

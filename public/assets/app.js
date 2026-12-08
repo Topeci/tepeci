@@ -103,7 +103,18 @@ function TEPECI_demarrer() {
   });
 
   // sélection par identifiants : data-ids="a,b,c"
+  // sélection au hasard, toutes catégories mélangées (une de chaque catégorie à tour de rôle)
+  function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function auHasard(n) {
+    var parCat = {}, cats = [];
+    melange(T.produits.filter(function (p) { return p.prix && p.photo; })).forEach(function (p) { if (!parCat[p.cat]) { parCat[p.cat] = []; cats.push(p.cat); } parCat[p.cat].push(p); });
+    cats = melange(cats); var r = [], k = 0;
+    while (r.length < n && cats.some(function (c) { return parCat[c].length; })) { var c = cats[k++ % cats.length]; if (parCat[c].length) r.push(parCat[c].shift()); }
+    return r;
+  }
   $$("[data-ids]").forEach(function (g) {
+    var n = +g.getAttribute("data-hasard");
+    if (n) { var h = auHasard(n); if (h.length >= Math.min(n, 4)) { g.innerHTML = h.map(carte).join(""); return; } }
     g.innerHTML = g.getAttribute("data-ids").split(",").map(prod).filter(Boolean).map(carte).join("");
   });
 
@@ -301,6 +312,24 @@ function TEPECI_demarrer() {
       });
     }
   }
+
+  // diaporama : les articles du site défilent
+  $$("[data-diapo]").forEach(function (d) {
+    var piste = $(".dia-piste", d), liste = auHasard(12), i = 0, pause = false, btn = $("[data-dp]", d);
+    if (!liste.length) return;
+    piste.innerHTML = liste.map(function (p, k) {
+      return '<a class="dia' + (k ? '' : ' on') + '" href="produit.html?id=' + p.id + '"' + (k ? ' tabindex="-1" aria-hidden="true"' : '') + '><span class="dia-img"><img src="' + im(p.photo) + '" alt="" loading="' + (k < 2 ? 'eager' : 'lazy') + '"></span>' +
+        '<span class="dia-txt"><small>' + esc(({ tablettes: "Tablettes", "mardi-gras": "Mardi Gras", jouets: "Jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels" })[p.cat] || "") + '</small><b>' + esc(p.nom) + '</b><em>' + (p.prixDes ? 'dès ' : '') + F(p.prix) + '</em></span></a>';
+    }).join("");
+    var els = $$(".dia", piste);
+    function montre(n) { els[i].className = "dia"; els[i].setAttribute("tabindex", "-1"); els[i].setAttribute("aria-hidden", "true"); i = (n + els.length) % els.length; els[i].className = "dia on"; els[i].removeAttribute("tabindex"); els[i].removeAttribute("aria-hidden"); }
+    var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduit) pause = true;
+    setInterval(function () { if (!pause && !document.hidden) montre(i + 1); }, 3200);
+    function icone() { btn.innerHTML = pause ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'; btn.setAttribute("aria-label", pause ? "Relancer le défilement" : "Mettre le défilement en pause"); }
+    btn.addEventListener("click", function () { pause = !pause; icone(); }); icone();
+    d.addEventListener("mouseenter", function () { d._p = pause; pause = true; }); d.addEventListener("mouseleave", function () { pause = d._p || false; });
+  });
 
   // vidéo : pause / lecture
   $$("[data-vp]").forEach(function (b) { b.addEventListener("click", function () {
