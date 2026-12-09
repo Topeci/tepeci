@@ -2,7 +2,8 @@
 // Pixel Meta (Facebook / Instagram) + balise Google Ads
 (function () {
   var PIXEL_META = "1839994960599588";
-  var GOOGLE_ADS = ""; // ex. "AW-123456789" : à remplir quand le compte Google Ads sera créé
+  var GOOGLE_ANALYTICS = "G-P3J6XPN1XM"; // Google Analytics 4 (propriété ivoirejouet.com)
+  var GOOGLE_ADS = ""; // ex. "AW-123456789" : seulement si un jour on fait de la pub Google
   var DEVISE = "XOF";
 
   // ----- Pixel Meta
@@ -14,14 +15,15 @@
   fbq("init", PIXEL_META);
   fbq("track", "PageView");
 
-  // ----- Balise Google (gtag)
-  if (GOOGLE_ADS) {
-    var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS;
+  // ----- Balise Google (gtag) : Google Analytics, et Google Ads si renseigné
+  var idsGoogle = [GOOGLE_ANALYTICS, GOOGLE_ADS].filter(Boolean);
+  if (idsGoogle.length) {
+    var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + idsGoogle[0];
     document.head.appendChild(g);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
     gtag("js", new Date());
-    gtag("config", GOOGLE_ADS);
+    idsGoogle.forEach(function (id) { gtag("config", id); });
   }
 
   // ----- Événements envoyés par le site (app.js)
@@ -38,7 +40,7 @@
     } catch (e) {}
     try {
       if (window.gtag) {
-        var items = ids.map(function (id) { return { item_id: id }; });
+        var items = ids.map(function (id) { return { item_id: id, item_name: ids.length === 1 && d.nom ? d.nom : undefined }; });
         var ev = { produit: "view_item", panier_ajout: "add_to_cart", commande_debut: "begin_checkout", commande: "purchase" }[type];
         if (ev) gtag("event", ev, { value: valeur, currency: DEVISE, items: items, transaction_id: d.num || undefined });
       }
