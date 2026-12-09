@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin – Ivoire Jouet</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#009FE3">
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/admin.css?v=4">
+<link rel="icon" href="assets/favicon.png?v=2">
+<link rel="stylesheet" href="assets/admin.css?v=5">
 </head><body>
 
 <!-- Connexion -->
 <section id="ecran-connexion" class="connexion" hidden>
   <form id="f-connexion" class="carte-connexion">
-    <img src="assets/logo-ivoirejouet.png" alt="Ivoire Jouet" width="120" height="72">
+    <img src="assets/logo-ivoirejouet.png?v=2" alt="Ivoire Jouet" width="117" height="90">
     <h1>Espace admin</h1>
     <p class="aide" id="txt-connexion">Connecte-toi avec ton e-mail et ton mot de passe.</p>
     <label>E-mail<input type="email" id="c-email" autocomplete="username" required></label>
@@ -22,7 +22,7 @@
 <!-- Nouveau mot de passe (lien reçu par mail) -->
 <section id="ecran-mdp" class="connexion" hidden>
   <form id="f-mdp" class="carte-connexion">
-    <img src="assets/logo-ivoirejouet.png" alt="Ivoire Jouet" width="120" height="72">
+    <img src="assets/logo-ivoirejouet.png?v=2" alt="Ivoire Jouet" width="117" height="90">
     <h1>Nouveau mot de passe</h1>
     <label>Mot de passe (8 caractères minimum)<input type="password" id="n-mdp" autocomplete="new-password" minlength="8" required></label>
     <button class="btn" type="submit">Enregistrer</button>
@@ -34,7 +34,7 @@
 <div id="app" hidden>
   <header class="barre">
     <button class="burger" id="b-menu" aria-label="Menu">☰</button>
-    <a href="admin.html" class="marque"><img src="assets/logo-ivoirejouet.png" alt="" width="60" height="36"><span>Admin</span></a>
+    <a href="admin.html" class="marque"><img src="assets/logo-ivoirejouet.png?v=2" alt="" width="47" height="36"><span>Admin</span></a>
     <div class="moi"><span id="moi-email"></span><a href="index.html" target="_blank" class="btn-l">Voir le site</a><button class="btn-l" id="b-deco">Déconnexion</button></div>
   </header>
   <nav class="menu" id="menu">
@@ -53,6 +53,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/supabase.js"></script>
-<script src="assets/catalogue.js?v=21"></script>
+<script src="assets/catalogue.js?v=22"></script>
 <script src="assets/admin.js?v=6"></script>
 </body></html>
