@@ -39,6 +39,7 @@ function TEPECI_demarrer() {
     $("[data-p]", w.el).addEventListener("click", function () { q = Math.min(20, q + 1); maj(); });
     $("[data-ok]", w.el).addEventListener("click", function () {
       ajouterQ(id, q); w.fermer();
+      if (window.suivi) suivi("panier_ajout", { ids: [x.id], nom: x.nom, valeur: (x.prix || 0) * q });
       fenetre(vig + "<h3>Produit ajouté au panier ❤️</h3><p class=\"pn\">" + q + " × " + esc(x.nom) + '</p><p class="ps">Votre sélection a bien été ajoutée au panier.</p>' +
         '<a class="b1" href="panier.html">Aller au panier</a><button type="button" class="b2" data-fermer>Continuer mes achats</button>');
     });
@@ -187,6 +188,9 @@ function TEPECI_demarrer() {
       var mode = ($("input[name=mode]:checked") || {}).value;
       var p = lire(), lignes = p.map(function (l) { var x = prod(l.id); return l.q + " × " + x.nom + (x.prix ? " (" + F(x.prix * l.q) + ")" : " (prix à confirmer)"); });
       var total = $("#tot").textContent, S = T.supabase;
+      var valeurCmd = p.reduce(function (s2, l) { var x = prod(l.id); return s2 + (x && x.prix ? x.prix * l.q : 0); }, 0);
+      var suiviCmd = { ids: p.map(function (l) { return l.id; }), nb: nbArticles(), valeur: valeurCmd };
+      if (window.suivi) suivi("commande_debut", suiviCmd);
       bouton.disabled = true; bouton.textContent = "Envoi en cours…";
       var payload = { nom: d.nom, prenom: d.prenom, email: d.email, tel: d.tel, ville: d.ville, repere: d.repere, mode: mode,
         commune: mode === "abidjan" ? $("#commune").value : null, cgv: true,
@@ -195,6 +199,7 @@ function TEPECI_demarrer() {
       // les mails (équipe + client) partent automatiquement du serveur (Supabase + Resend)
       function mail() { return Promise.resolve(); }
       function fin(num) {
+        if (window.suivi) suivi("commande", Object.assign({ num: num ? String(num) : "" }, suiviCmd));
         ecrire([]);
         ["#commande", "#vide", ".intro-panier", "#panier .titre", "#panier .retour"].forEach(function (q) { var e = $(q); if (e) { e.hidden = true; e.style.display = "none"; } });
         $("#merci").hidden = false;
@@ -293,6 +298,7 @@ function TEPECI_demarrer() {
     else {
       var CATN = { tablettes: "Tablettes", "mardi-gras": "Tenues de Mardi Gras", jouets: "Jeux et jouets", accessoires: "Montres et accessoires", "jeux-video": "Jeux vidéo", culture: "Jouets culturels ivoiriens" };
       document.title = fp.nom + " – Ivoire Jouet";
+      if (window.suivi) suivi("produit", { ids: [fp.id], nom: fp.nom, valeur: fp.prix || 0 });
       var ph = fp.photos || [fp.photo];
       var pts = (fp.spec || "").split(" · ").filter(Boolean);
       var px = fp.prix ? '<b>' + (fp.prixDes ? '<small>dès </small>' : '') + F(fp.prix) + '</b>' : '<b class="vide">Prix sur demande</b>';
